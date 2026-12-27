@@ -168,7 +168,7 @@ form.ask{display:block;max-width:560px;width:100%;justify-self:end}.ask .fld:fir
 .oh .lnk{align-self:flex-start;margin-top:auto;border-color:var(--ink);background:var(--ink);color:var(--onink)}@media (hover:hover) and (pointer:fine){.oh .lnk:hover{background:var(--fill);border-color:var(--fill);color:#fff}}
 .stage .ful{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 100%}@keyframes fade{from{opacity:0}}
 .old{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}.zb{position:relative}
-.ol .panel .gb{max-width:none}.olt{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--paper2)}.olt .panel p{max-width:28em}
+:is(.ol,.gkp) .panel .gb{max-width:none}.olt{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--paper2)}.olt .panel p{max-width:28em}
 .ofarm{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center;max-width:1560px;margin:0 auto;padding:var(--sec) var(--gut)}
 .ofarm img{grid-column:1/7;display:block;width:100%;aspect-ratio:4/5;object-fit:cover}.ofarm .tx{grid-column:8/13;display:flex;flex-direction:column;gap:24px}.ofarm p{max-width:26em;font-size:18px}
 .opress{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--panel);color:var(--bone)}
@@ -442,6 +442,10 @@ dialog::backdrop{background:rgba(0,0,0,.68)}dialog{box-shadow:0 0 0 1px var(--li
 }
 /* about page on computers: the photo runs the full width with the words on its dark wall; everything below starts on the same line */
 .split>picture{display:contents}
+/* short screens: the choose button stops below the menu bar, so the bar never covers the product name */
+@media (max-height:720px){.pick{scroll-margin-top:var(--hd)}}
+/* gyeongokgo sizes on computers: the whole box, on a wall of its own backdrop colour */
+@media (min-width:901px){.gkp .stage .ful{top:-10%;height:120%;object-fit:contain;object-position:50% 50%}}
 @media (min-width:901px){.ab .split{display:block;position:relative;height:min(calc(100svh - var(--hd)),54vw);min-height:520px;overflow:hidden;background:#17110F}.ab .split img{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;object-fit:cover;object-position:50% 72%;filter:none}
 .ab .split::after{content:"";position:absolute;inset:0 52% 0 0;background:linear-gradient(90deg,rgba(20,8,5,.44),rgba(20,8,5,.34) 55%,rgba(20,8,5,0))}
 .ab .split .tx{position:absolute;z-index:1;left:var(--gut);top:0;bottom:0;padding:0 0 4vh;width:min(27em,33vw);color:#F4F1EA}.ab .split .tx p{max-width:none}

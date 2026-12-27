@@ -106,7 +106,8 @@ const PAGES={
   <section class="how"><img src="${IMG['basket.webp']}" alt="${x.g.basket}" loading="lazy"><div class="tx"><h2>${h.howH}</h2><ol>${h.howP.map(s=>`<li>${s}</li>`).join('')}</ol></div></section>
   ${gold('bowl.webp','')}
   <section class="ng2"><img class="rm" src="${IMG['box50.webp']}" alt="${x.g.room}" loading="lazy"><button type="button" class="tl" data-on="cert">${h.ngL}</button></section>${call()}</main>`},
- gyeongokgo(){const x=t(),g=x.gk;return `<main id="main"><section class="split"><div class="tx"><h1>${g.h}</h1><p>${g.p}</p>${gbuy()}</div><img src="${IMG['gk.webp']}" alt="${g.alt}"></section>
+ gyeongokgo(){const x=t(),g=x.gk;return `<main id="main"><section class="split gj"><div class="tx"><h1>${g.h}</h1><p>${g.p}</p><button type="button" class="b1" data-on="toPick">${g.cta}</button></div><img src="${IMG['gk.webp']}" alt="${g.alt}"></section>
+  <section class="pick gkp" id="pick"><div class="stage" style="background:${TONE['g500.webp']}">${boxImg(P['g'+S.gs])}</div><div class="panel"><h2>${x.name.g}</h2>${gbuy()}<p class="del">${x.ship}<br>${x.gp.fin} <a href="${link('policy','returns')}">${x.retl}</a></p></div></section>
   ${five()}
   <section class="proc"><div class="wrap"><h2>${g.st}</h2><ol class="steps">${g.steps.map(([a,b])=>`<li><h3>${a}</h3><p>${b}</p></li>`).join('')}</ol></div></section>
   <div class="duo"><img src="${IMG['i_onggi.webp']}" alt="${x.hm.onggiAlt}" loading="lazy"><img src="${IMG['hanok.webp']}" alt="${g.alt2}" loading="lazy"></div>${call()}</main>`},
