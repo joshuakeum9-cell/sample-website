@@ -336,6 +336,9 @@ html:has(.menu-open){overflow:hidden}.menu-open:has(>.flow){padding-top:var(--hd
 .how img,.gkt img,.ng2 .rm{aspect-ratio:2/1}
 .hd.open nav{padding:10px var(--gut);font-size:23px}.hd.open nav>a{min-height:46px}.hd.open nav .only-m{min-height:40px}
 #quickd[open]{display:flex;overflow:hidden}.qg{width:50%;flex-basis:50%}.qg .main{height:92dvh}.qi{padding:44px 24px 20px}#quickd>.shut{position:absolute;right:0;top:0;width:48px;height:48px;margin:0;padding:0;justify-content:center}}
+/* opening screen on phones: a slim outlined button on the table, clear of the wooden block */
+@media (max-width:900px) and (orientation:portrait){.hx{bottom:max(16px,calc(5.3svh - 24px))}.hero .lnk{align-self:center;width:auto;min-height:48px;padding:6px 40px;background:none;border-color:rgba(255,255,255,.85);letter-spacing:.1em}.hero .lnk:active{background:#fff;color:#17110F}}
+@media (max-width:900px) and (max-height:700px) and (orientation:portrait){.hx{bottom:12px}.hero .lnk{min-height:44px}}
 @media (max-width:900px) and (orientation:portrait){.hero h1.vert{font-size:max(26px,min(clamp(38px,4.3vw,70px),calc((88svh - 180px)/9.8)))}}
 /* ---- phone design ---- */
 .pline,.gl,.bb{display:none}
@@ -348,8 +351,7 @@ html:has(.menu-open){overflow:hidden}.menu-open:has(>.flow){padding-top:var(--hd
 .panel h2,.ng1 h2,.hist h2,.how h2,.ings>h2,.proc h2,.ofarm h2,.opress h2,.ovis h2,.rel>h2,.why h2,.makes h2,.gkt h2{font-size:clamp(28px,8.2vw,40px);line-height:1.38;text-wrap:balance}
 .buy h1{font-size:clamp(29px,8.4vw,40px)}
 .say{padding:112px var(--gut);gap:44px}.say p{font-size:clamp(21px,6vw,28px);line-height:1.8}
-/* opening screen: one clear button */
-.hero .lnk{background:var(--bone);border-color:var(--bone);color:var(--deep)}
+
 .split .tx,.panel,.how .tx,.opress .tx{padding-top:48px;padding-bottom:72px}
 .ng2{margin-top:0}
 .ings>h2{text-align:left;margin-bottom:44px}.say p{text-wrap:balance}
