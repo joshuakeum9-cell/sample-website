@@ -17,8 +17,10 @@ const gal=p=>GAL[p.id]||GAL[p.k];
 const PEEK={a10:'peek_a.webp',a30:'i_musk.webp',a50:'i_antler.webp',b10:'i_cordy.webp',b30:'i_ginseng.webp',b50:'peek_basket.webp',g500:'pg_open.webp',g1200:'pg_jar.webp',o1:'i_branch.webp',o2:'i_bread.webp'};
 const HOMEOF={a:'gongjindan',b:'gongjindan',g:'gyeongokgo',o:'olive'};
 const ING=['antler','ginseng','musk','cordy','cornus','angelica','agar','honey'];
-const store={get(){try{return JSON.parse(localStorage.getItem('yael-cart'))||{}}catch{return{}}},set(c){try{localStorage.setItem('yael-cart',JSON.stringify(c))}catch{}}};
-const S={lang:'en',page:'home',arg:'',kind:'a',size:30,gs:500,os:1,cart:Object.fromEntries(Object.entries(store.get()).filter(([k,v])=>P[k]&&v>0)),note:'',ship:'g',filter:'all',sort:'rec',shot:0,qty:1,menu:false,stuck:false,qv:null,qvShot:0,qvQty:1,last:null};
+/* only real products, and only 1 to 99 of each, come back from the saved cart */
+const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const store={get(){let c;try{c=JSON.parse(localStorage.getItem('yael-cart'))||{}}catch{c={}}return Object.fromEntries(Object.entries(c).map(([k,v])=>[k,Math.min(99,Math.floor(+v))]).filter(([k,v])=>has(P,k)&&v>0))},set(c){try{localStorage.setItem('yael-cart',JSON.stringify(c))}catch{}}};
+const S={lang:'en',page:'home',arg:'',kind:'a',size:30,gs:500,os:1,cart:store.get(),note:'',ship:'g',filter:'all',sort:'rec',shot:0,qty:1,menu:false,stuck:false,qv:null,qvShot:0,qvQty:1,last:null};
 const app=document.getElementById('app'),D=id=>document.getElementById(id);
 const link=(p,a)=>`#/${S.lang}${p&&p!=='home'?'/'+p:''}${a?'/'+a:''}`;
 const t=()=>T[S.lang];
@@ -27,7 +29,7 @@ const lines=()=>Object.entries(S.cart).map(([id,q])=>({p:P[id],q}));
 const count=()=>lines().reduce((a,l)=>a+l.q,0),sum=()=>lines().reduce((a,l)=>a+l.q*l.p.price,0);
 const svg=(d,s=24)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>`;
 const ico={x:svg('M5 5l14 14M19 5L5 19'),l:svg('M21 12H3.5M10 5.5L3.5 12l6.5 6.5',26),r:svg('M3 12h17.5M14 5.5l6.5 6.5-6.5 6.5',26),m:svg('M5 12h14',20),p:svg('M5 12h14M12 5v14',20)};
-const step=(q,fn,label)=>`<div class="step" role="group" aria-label="${esc(label)}"><button type="button" data-on="${fn}:-1" aria-label="${t().less}" ${q<2&&!fn.startsWith('line')?'disabled':''}>${ico.m}</button><output>${q}</output><button type="button" data-on="${fn}:1" aria-label="${t().more}">${ico.p}</button></div>`;
+const step=(q,fn,label)=>`<div class="step" role="group" aria-label="${esc(label)}"><button type="button" data-on="${fn}:-1" aria-label="${t().less}" ${q<2&&!fn.startsWith('line')?'disabled':''}>${ico.m}</button><output>${q}</output><button type="button" data-on="${fn}:1" aria-label="${t().more}" ${q>98?'disabled':''}>${ico.p}</button></div>`;
 /* pictures */
 const boxImg=(p,on)=>{if(p.k==='g'||p.k==='o')return `<img class="ful" data-k="${p.id}" src="${IMG[p.id+'.webp']}" alt="${esc(full(p))}">`;return `<img class="ful mid" data-k="${p.id}" src="${IMG[(on?'st_':'cd_')+p.id+'.webp']}" alt="${esc(full(p))}">`};
 const shot=(p,i)=>{const [f,a,m]=gal(p)[i];return f==='stage'?`<span class="shot stg">${boxImg(p,true)}</span>`:`<span class="shot ${m||''}"${TONE[f]?` style="background:${TONE[f]}"`:''}><img src="${IMG[f]}" alt="${esc(t().g[a])}"></span>`};
@@ -158,7 +160,7 @@ function draw(fresh){
  for(const k in DLG){const d=D(k);d.className=S.lang+(k==='quickd'&&P[S.qv]&&P[S.qv].k==='o'?' ol':'');d.lang=S.lang;d.setAttribute('aria-label',k==='ocertd'?t().op.certT:t().dl[k.slice(0,-1)]);if(d.open)kids(d,make(DLG[k]()))}
  for(const [b,n,p] of was)if(b.isConnected&&p!==pic(b)){n.classList.add('old');n.setAttribute('aria-hidden','true');b.append(n);n.animate([{opacity:1},{opacity:0}],{duration:520,easing:'ease-in-out',fill:'both'}).onfinish=()=>n.remove()}
  if(S.menu)document.querySelectorAll('.bye').forEach(e=>e.remove());if(gone)fadeMenu(gone);
- document.documentElement.lang=S.lang;fit();ink();rails();buybar()}
+ for(const e of app.querySelectorAll('.skip,#main,.ft'))e.toggleAttribute('inert',S.menu);document.documentElement.lang=S.lang;fit();ink();rails();buybar()}
 /* the phone menu's words leave first, then the dark panel fades to show the new page */
 function fadeMenu(h){document.querySelectorAll('.bye').forEach(e=>e.remove());const w=document.createElement('div');w.className=S.lang+' bye';w.setAttribute('aria-hidden','true');w.inert=true;h.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));w.append(h);document.body.append(w);
  for(const e of w.querySelectorAll('.hd>:not(nav),nav>*'))e.animate([{opacity:1},{opacity:0}],{duration:130,easing:'ease-out',fill:'both'});
@@ -166,7 +168,8 @@ function fadeMenu(h){document.querySelectorAll('.bye').forEach(e=>e.remove());co
 /* the arrows and lines on a photo turn dark or light to suit what is behind them */
 const lum=(r,g,b)=>{const f=v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4;return .2126*f(r)+.7152*f(g)+.0722*f(b)};
 /* how light or dark the photo is behind each control: [contrast in black, contrast in white] */
-function tones(i,els,cut){
+function tones(...a){try{return tone(...a)}catch{return null}}
+function tone(i,els,cut){
  const m=i.getBoundingClientRect();if(!m.width)return null;
  const cs=getComputedStyle(i),px=parseFloat(cs.paddingLeft),py=parseFloat(cs.paddingTop),w=m.width-2*px,h=m.height-2*py,k=Math[cs.objectFit==='contain'?'min':'max'](w/i.naturalWidth,h/i.naturalHeight),[ox,oy]=cs.objectPosition.split(' ').map(v=>parseFloat(v)/100),iw=i.naturalWidth*k,ih=i.naturalHeight*k;
  const c=document.createElement('canvas');c.width=m.width;c.height=m.height;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle=getComputedStyle(i.parentNode).backgroundColor;g.fillRect(0,0,m.width,m.height);g.drawImage(i,px+(w-iw)*ox,py+(isNaN(oy)?i.closest('.jo')?(w-ih)/2-Math.max(0,.95*w-h):i.closest('.jj')?(w-ih)/2-Math.min(.16*w,1.03*w-h):i.closest('.jb')?h-ih+Math.max(0,.98*w-h):Math.max(h-ih,(h-ih)/2-.0775*w-(i.closest('#quickd')&&phone()&&innerHeight>500?(w-h)/2:0)):(h-ih)*oy),iw,ih);
@@ -191,7 +194,9 @@ document.addEventListener('scroll',e=>{if(e.target.matches&&e.target.matches('.r
 /* phone buy bar: appears once the main buttons have scrolled away */
 const buybar=()=>{const a=app.querySelector('.buy .act'),f=app.querySelector('.ft'),h=document.documentElement;h.toggleAttribute('data-bar',!!a&&phone()&&a.getBoundingClientRect().bottom<64&&f.getBoundingClientRect().top>innerHeight)};
 addEventListener('scroll',buybar,{passive:true});addEventListener('resize',buybar);
-addEventListener('resize',()=>ink());
+addEventListener('resize',()=>{if(S.menu&&!phone()){S.menu=false;draw()}ink()});
+/* a change to the cart in one tab shows in the others */
+const sync=()=>{S.cart=store.get();draw()};addEventListener('storage',sync);addEventListener('pageshow',e=>{if(e.persisted)sync()});
 const fit=()=>{const b=app.querySelector('.buy');if(b)b.style.setProperty('--bh',b.offsetHeight+'px')};
 addEventListener('resize',fit);document.addEventListener('toggle',fit,true);
 const show=k=>{const d=D(k);d.className=S.lang+(k==='quickd'&&P[S.qv]&&P[S.qv].k==='o'?' ol':'');d.replaceChildren(make(DLG[k]()));if(!d.open){d.dataset.key=byKey?1:'';d.showModal()}if(k==='quickd'){d.classList.add('now');ink()}};
@@ -218,16 +223,19 @@ const A={
  add(id){put(id,1);closeAll();draw();show('cartd')},addq(id){put(id,S.qty);S.qty=1;draw();show('cartd')},qadd(id){put(id,S.qvQty);closeAll();draw();show('cartd')},
  buy(id){put(id,S.qty);S.qty=1;go(link('checkout'))},
  size(n){S.size=+n;draw()},gsize(n){S.gs=+n;draw()},osize(n){S.os=+n;draw()},upadd(){put('o1',1);draw()},kind(k){S.kind=k;draw()},filter(k){S.filter=k;draw();grid();const b=app.querySelector('.bar [aria-pressed=true]'),g=b.parentNode;g.scrollTo({left:b.offsetLeft-g.clientWidth/2+b.offsetWidth/2,behavior:calm()?'auto':'smooth'})},
- goto(id){S.arg=id;history.replaceState(null,'',link('product',id));draw();const u=app.querySelector('.gal ul');if(u&&phone())u.scrollTo({left:0,behavior:calm()?'auto':'smooth'});document.title=title()},
+ goto(id){S.arg=id;history.replaceState(null,'',link('product',id));here=location.hash;prev='product'+id;spot[here]=scrollY;draw();const u=app.querySelector('.gal ul');if(u&&phone())u.scrollTo({left:0,behavior:calm()?'auto':'smooth'});document.title=title()},
  qty(d){S.qty=Math.max(1,Math.min(99,S.qty+ +d));draw()},qqty(d){S.qvQty=Math.max(1,Math.min(99,S.qvQty+ +d));draw()},
- line(id,d){if((S.cart[id]||0)+ +d<1)return A.drop(id);put(id,+d);draw()},drop(id){const end=()=>{delete S.cart[id];store.set(S.cart);draw()},l=[...document.querySelectorAll(`[data-on="drop:${id}"]`)].map(b=>b.closest('li')).filter(e=>e.offsetHeight);if(calm()||!l.length)return end();Promise.all(l.map(e=>{e.style.overflow='hidden';return e.animate([{opacity:1,height:e.offsetHeight+'px'},{opacity:0,height:e.offsetHeight+'px',offset:.45},{opacity:0,height:0,paddingTop:0,paddingBottom:0}],{duration:420,easing:'ease',fill:'forwards'}).finished})).then(end,end)},
+ line(id,d){if((S.cart[id]||0)+ +d<1)return A.drop(id);put(id,+d);draw()},drop(id){const end=()=>{l.forEach(e=>e.remove());delete S.cart[id];store.set(S.cart);draw();if(byKey){const m=document.querySelector('dialog[open]')||D('main'),n=m.querySelector('[data-on^=drop],.empty a');if(n)n.focus()}},l=[...document.querySelectorAll(`[data-on="drop:${id}"]`)].map(b=>b.closest('li')).filter(e=>e.offsetHeight);if(calm()||!l.length)return end();Promise.all(l.map(e=>{e.style.overflow='hidden';return e.animate([{opacity:1,height:e.offsetHeight+'px'},{opacity:0,height:e.offsetHeight+'px',offset:.45},{opacity:0,height:0,paddingTop:0,paddingBottom:0}],{duration:420,easing:'ease',fill:'forwards'}).finished})).then(end,end)},
  qshot(d){S.qvShot=wrapi(S.qvShot+ +d,gal(P[S.qv]).length);draw()},qpick(i){S.qvShot=+i;draw()},
  quick(id){for(const [f] of gal(P[id]))if(IMG[f])new Image().src=IMG[f];S.qv=id;S.qvShot=0;S.qvQty=1;show('quickd')},cert(){show('certd')},ocert(){show('ocertd')},login(){S.menu=false;draw();show('logind')},openCart(){show('cartd')},menu(){S.menu=!S.menu;draw()},close(){closeAll()},
  toPick(){const m=D('pick');m.scrollIntoView({behavior:calm()?'auto':'smooth'});m.querySelector('h2').tabIndex=-1;m.querySelector('h2').focus({preventScroll:true})},
  skip(){const m=D('main');m.tabIndex=-1;m.focus()}};
 /* back and forward return to the same spot; a new link starts at the top */
-if('scrollRestoration' in history)history.scrollRestoration='manual';const spot={};let here='',linked=false;
-function go(h){if(location.hash===h)scrollTo({top:0,behavior:calm()?'auto':'smooth'});else{linked=true;location.hash=h}}
+if('scrollRestoration' in history)history.scrollRestoration='manual';let spot={},again=false;
+try{spot=JSON.parse(sessionStorage.getItem('yael-spot'))||{};again=/reload|back_forward/.test(performance.getEntriesByType('navigation')[0].type)}catch{}
+addEventListener('pagehide',()=>{try{sessionStorage.setItem('yael-spot',JSON.stringify(spot))}catch{}});
+let here='',linked=false;
+function go(h){if(S.menu){S.menu=false;draw()}if(link(S.page,S.arg)===h){if(location.hash!==h){history.replaceState(null,'',h);here=location.hash}scrollTo({top:0,behavior:calm()?'auto':'smooth'})}else{linked=true;location.hash=h}}
 const bar=()=>{if(S.page!=='home')return;const on=scrollY>innerHeight*.82;if(on!==S.stuck){S.stuck=S.drop=on;draw()}};
 addEventListener('scroll',()=>{if(here===location.hash)spot[here]=scrollY;bar()},{passive:true});
 /* a popup holds the page still without hiding its scrollbar, so nothing shifts sideways */
@@ -260,17 +268,17 @@ const swiped=(dx,dy,ms,w)=>{const a=Math.abs(dx);return a>Math.abs(dy)*1.4&&(a>w
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.menu){S.menu=false;draw();return}if(/^Arrow(Left|Right)$/.test(e.key)&&!/INPUT|TEXTAREA|SELECT/.test(e.target.nodeName)){const d=e.key==='ArrowLeft'?-1:1;if(D('quickd').open)A.qshot(d)}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,x=t();let bad=null;
  for(const i of f.querySelectorAll('input,textarea')){const er=D(i.id+'-e');if(!er)continue;const ok=i.checkValidity()&&(!i.required||i.value.trim());er.textContent=ok?'':i.type==='email'&&i.value?x.needmail:x.need;i.toggleAttribute('aria-invalid',!ok);if(!ok&&!bad)bad=i}
- if(bad){bad.focus();return}
+ if(bad){bad.focus({preventScroll:true});bad.closest('.fld').scrollIntoView({block:'center',behavior:calm()?'auto':'smooth'});return}
  if(f.dataset.form==='ask'){const v=i=>D(i).value.trim();f.querySelector('[role=status]').textContent=x.sent;location.href='mailto:yaelgongjindan@gmail.com?subject='+encodeURIComponent(x.subj)+'&body='+encodeURIComponent(v('ms')+'\n\n'+v('fn')+'\n'+v('em'));return}
- S.last=lines();S.cart={};store.set(S.cart);go(link('thanks'))});
+ S.last=lines();S.cart={};S.note='';S.ship='g';store.set(S.cart);go(link('thanks'))});
 const title=()=>{const x=t(),{page,arg}=S;return(page==='home'?'':(page==='product'?full(P[arg]):page==='policy'?x.pol[arg][0]:({shop:x.shopT,gongjindan:x.nav.gongjindan,gyeongokgo:x.nav.gyeongokgo,olive:x.nav.olive,about:x.nav.about,contact:x.nav.contact,cart:x.cartT,checkout:x.coT,thanks:x.thT})[page])+' | ')+(S.lang==='en'?'Yael Gongjindan':'야엘공진단')};
 let prev='',started=false;
 function read(){
- let h=location.hash.slice(1);const old={en:'/en',ko:'/ko','en-product':'/en/product/a30','ko-product':'/ko/product/a30'};h=old[h]||h||'/ko';
+ let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch{}const old={en:'/en',ko:'/ko','en-product':'/en/product/a30','ko-product':'/ko/product/a30'};h=has(old,h)?old[h]:h||'/ko';
  if(!ENGLISH&&/^\/en(\/|$)/.test(h)){location.replace('#'+h.replace('/en','/ko'));return}
- let [,lang,page='home',arg='']=h.split('/');if(!T[lang])lang='ko';if(!PAGES[page])page='home';
- if(page==='product'&&!P[arg])arg='a30';if(page==='policy'&&!T.en.pol[arg])arg='shipping';
- const key=page+arg,same=key===prev,y=scrollY,back=!linked&&started?spot[location.hash]||0:0;linked=false;here=location.hash;S.stuck=page==='home'&&(same?y:back)>innerHeight*.82;if(!same)S.qty=1
+ let [,lang,page='home',arg='']=h.split('/');if(!has(T,lang))lang='ko';if(!has(PAGES,page))page='home';
+ if(page==='product'){if(!has(P,arg))arg='a30'}else if(page==='policy'){if(!has(T.en.pol,arg))arg='shipping'}else arg='';
+ const key=page+arg,same=key===prev,y=scrollY,back=!linked&&(started||again)?spot[location.hash]||0:0;linked=false;here=location.hash;S.stuck=page==='home'&&(same?y:back)>innerHeight*.82;if(!same)S.qty=1
  Object.assign(S,{lang,page,arg,menu:false,drop:false});prev=key;draw(true);document.title=title();
  scrollTo(0,same?y:back);if(!same)motion(!started);if(started&&!same){const h=app.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}started=true}
 addEventListener('hashchange',()=>{closeAll();read()});read();
