@@ -42,7 +42,7 @@ const rise=l=>l.map((s,i)=>`<span class="ln" style="--i:${i}">${s}</span>`).join
 const skip=()=>`<button type="button" class="skip" data-on="skip">${t().skip}</button>`;
 function header(over){const x=t(),o=S.lang==='en'?'ko':'en',here=location.hash.replace(/^#\/(en|ko)/,'')||'',lang=!ENGLISH?'':`<a class="lg" href="#/${o}${/^\//.test(here)?here:''}" lang="${o}">${x.other}</a>`;
  const nav=Object.entries(x.nav).map(([k,v])=>`<a href="${link(k)}" ${S.page===k||(S.page==='product'&&k===HOMEOF[P[S.arg].k])?'aria-current="page"':''}>${v}</a>`).join('');
- return skip()+`<header class="hd ${!over||S.menu?'plain':S.stuck?'plain float':'over'} ${S.menu?'open':''} ${over?'':'flow'}"><button type="button" class="mb only-m" data-on="menu" aria-expanded="${S.menu}" aria-controls="nav">${S.menu?x.close:x.menu}</button><nav id="nav" aria-label="${x.mainnav}">${nav}${lang&&`<span class="only-m">${lang}</span>`}<button type="button" class="only-m" data-on="login">${x.login}</button><span class="only-m mft"><a href="tel:+18445003333">844-500-3333</a><a href="mailto:yaelgongjindan@gmail.com">yaelgongjindan@gmail.com</a></span></nav><a class="logo" href="${link('home')}"><img src="${IMG[S.menu||over&&!S.stuck?'mark_w.svg':'mark_k.svg']}" alt="YAEL" width="110" height="52"></a><div class="tools">${lang&&`<span class="not-m">${lang}</span>`}<button type="button" class="not-m" data-on="login">${x.login}</button><button type="button" data-on="openCart">${x.cart} <span class="num">${count()}</span></button></div></header>`}
+ return skip()+`<header class="hd ${!over||S.menu?'plain':S.stuck?'plain float'+(S.drop?' drop':''):'over'} ${S.menu?'open':''} ${over?'':'flow'}"><button type="button" class="mb only-m" data-on="menu" aria-expanded="${S.menu}" aria-controls="nav">${S.menu?x.close:x.menu}</button><nav id="nav" aria-label="${x.mainnav}">${nav}${lang&&`<span class="only-m">${lang}</span>`}<button type="button" class="only-m" data-on="login">${x.login}</button><span class="only-m mft"><a href="tel:+18445003333">844-500-3333</a><a href="mailto:yaelgongjindan@gmail.com">yaelgongjindan@gmail.com</a></span></nav><a class="logo" href="${link('home')}"><img src="${IMG[S.menu||over&&!S.stuck?'mark_w.svg':'mark_k.svg']}" alt="YAEL" width="110" height="52"></a><div class="tools">${lang&&`<span class="not-m">${lang}</span>`}<button type="button" class="not-m" data-on="login">${x.login}</button><button type="button" data-on="openCart">${x.cart} <span class="num">${count()}</span></button></div></header>`}
 const field=(id,label,type='text',ac='',opt)=>`<div class="fld"><label for="${id}">${label}</label><input id="${id}" name="${id}" type="${type}" ${ac?`autocomplete="${ac}"`:''} ${opt?'':'required'} aria-describedby="${id}-e"><p class="err" id="${id}-e"></p></div>`;
 const ask=()=>{const x=t();return `<form class="ask" data-form="ask" novalidate>${field('fn',x.full,'text','name')}${field('em',x.email,'email','email')}<div class="fld"><label for="ms">${x.msg}</label><textarea id="ms" rows="4" required aria-describedby="ms-e"></textarea><p class="err" id="ms-e"></p></div><button type="submit" class="b1">${x.send}</button><p role="status"></p></form>`};
 const call=()=>{const x=t();return `<section class="call"><div class="in"><div><h2>${x.callT}</h2><a class="tel" href="tel:+18445003333">844-500-3333</a><a class="mail" href="mailto:yaelgongjindan@gmail.com">yaelgongjindan@gmail.com</a><a class="b1 only-m wr" href="${link('contact')}">${x.callB}</a></div>${ask()}</div></section>`};
@@ -150,6 +150,7 @@ const make=h=>{const e=document.createElement('template');e.innerHTML=h;return e
 /* a changed photo melts into the next one */
 const pic=b=>{const i=b.querySelector('img:not(.old,.old *)');return i?i.getAttribute('src'):''};
 function draw(fresh){
+ if(S.menu)S.drop=false; /* the bar slides in only when scrolling brings it, not on going back or closing the menu */
  const c=make(`<div class="${S.lang} pg ${S.menu?'menu-open':''}" lang="${S.lang}">${header(S.page==='home')+PAGES[S.page]()+footer()}</div>`);
  const shut=!S.menu&&!calm()&&app.querySelector('.hd.open'),gone=shut&&phone()&&shut.cloneNode(true);
  const was=fresh||calm()?[]:[...document.querySelectorAll('.stage,.gal .zb,dialog[open] .main')].map(b=>[b,b.firstElementChild,pic(b)]).map(([b,n,p])=>[b,n.cloneNode(true),p]);
@@ -227,7 +228,7 @@ const A={
 /* back and forward return to the same spot; a new link starts at the top */
 if('scrollRestoration' in history)history.scrollRestoration='manual';const spot={};let here='',linked=false;
 function go(h){if(location.hash===h)scrollTo({top:0,behavior:calm()?'auto':'smooth'});else{linked=true;location.hash=h}}
-const bar=()=>{if(S.page!=='home')return;const on=scrollY>innerHeight*.82;if(on!==S.stuck){S.stuck=on;draw()}};
+const bar=()=>{if(S.page!=='home')return;const on=scrollY>innerHeight*.82;if(on!==S.stuck){S.stuck=S.drop=on;draw()}};
 addEventListener('scroll',()=>{if(here===location.hash)spot[here]=scrollY;bar()},{passive:true});
 /* a popup holds the page still without hiding its scrollbar, so nothing shifts sideways */
 for(const ev of ['wheel','touchmove'])document.addEventListener(ev,e=>{const d=e.target.closest&&e.target.closest('dialog[open]');if(!d||e.ctrlKey||e.touches&&e.touches.length>1)return;for(let n=e.target;n;n=n.parentElement){if(n.scrollHeight>n.clientHeight+1&&/auto|scroll/.test(getComputedStyle(n).overflowY)||n.scrollWidth>n.clientWidth+1&&/auto|scroll/.test(getComputedStyle(n).overflowX))return;if(n===d)break}e.preventDefault()},{passive:false});
@@ -270,6 +271,8 @@ function read(){
  let [,lang,page='home',arg='']=h.split('/');if(!T[lang])lang='ko';if(!PAGES[page])page='home';
  if(page==='product'&&!P[arg])arg='a30';if(page==='policy'&&!T.en.pol[arg])arg='shipping';
  const key=page+arg,same=key===prev,y=scrollY,back=!linked&&started?spot[location.hash]||0:0;linked=false;here=location.hash;S.stuck=page==='home'&&(same?y:back)>innerHeight*.82;if(!same)S.qty=1
- Object.assign(S,{lang,page,arg,menu:false});prev=key;draw(true);document.title=title();
+ Object.assign(S,{lang,page,arg,menu:false,drop:false});prev=key;draw(true);document.title=title();
  scrollTo(0,same?y:back);if(!same)motion(!started);if(started&&!same){const h=app.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}started=true}
 addEventListener('hashchange',()=>{closeAll();read()});read();
+/* iPhone Safari shows :active styles only when the page listens for touches */
+document.addEventListener('touchstart',()=>{},{passive:true});
