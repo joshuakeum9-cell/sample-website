@@ -2,8 +2,10 @@
 const ENGLISH=false;
 /* Night mode follows the phone's or computer's own setting: photos on a plain light backdrop get a dimmed backdrop, and the black marks turn white. */
 const dusk=matchMedia('(prefers-color-scheme:dark)'),DAY={...IMG},DAYTONE={...TONE},MARK={'mark_k.svg':'mark_w.svg','hanja_k.svg':'hanja_w.svg'};
-function daylight(){for(const n in DAY){const m=dusk.matches&&(MARK[n]||(DAY['n_'+n]?'n_'+n:''));IMG[n]=DAY[m||n];if(DAYTONE[n])TONE[n]=m?'#6B645C':DAYTONE[n]}}
-daylight();dusk.addEventListener('change',()=>{daylight();draw()});
+/* phones get their own smaller copies of the photos, still as sharp as the screen can show */
+const SMALL=typeof PHONE==='object'?PHONE:{},few=()=>innerWidth*devicePixelRatio<=1480&&innerWidth<=900;let small=few();
+function daylight(){for(const n in DAY){const m=dusk.matches&&(MARK[n]||(DAY['n_'+n]?'n_'+n:'')),f=m||n;IMG[n]=small&&SMALL[f]||DAY[f];if(DAYTONE[n])TONE[n]=m?'#6B645C':DAYTONE[n]}}
+daylight();dusk.addEventListener('change',()=>{daylight();draw()});addEventListener('resize',()=>{if(small&&!few()){small=false;daylight();draw()}});
 const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const P={};
@@ -144,7 +146,7 @@ function morph(a,b){
  if(a.nodeType===3){if(a.data!==b.data)a.data=b.data;return}
  if(a.nodeType!==1)return;
  for(const n of b.attributes)if(a.getAttribute(n.name)!==n.value)a.setAttribute(n.name,n.value);
- for(const n of [...a.attributes])if(!b.hasAttribute(n.name)&&!(n.name==='open'&&a.nodeName==='DETAILS'))a.removeAttribute(n.name);
+ for(const n of [...a.attributes])if(!b.hasAttribute(n.name)&&n.name!=='lit'&&!(n.name==='open'&&a.nodeName==='DETAILS'))a.removeAttribute(n.name);
  if(/^(TEXTAREA|INPUT)$/.test(a.nodeName))return;
  kids(a,b)}
 function kids(a,b){const x=[...a.childNodes],y=[...b.childNodes];y.forEach((n,i)=>x[i]?morph(x[i],n):a.append(n.cloneNode(true)));x.slice(y.length).forEach(n=>n.remove())}
@@ -160,7 +162,22 @@ function draw(fresh){
  for(const k in DLG){const d=D(k);d.className=S.lang+(k==='quickd'&&P[S.qv]&&P[S.qv].k==='o'?' ol':'');d.lang=S.lang;d.setAttribute('aria-label',k==='ocertd'?t().op.certT:t().dl[k.slice(0,-1)]);if(d.open)kids(d,make(DLG[k]()))}
  for(const [b,n,p] of was)if(b.isConnected&&p!==pic(b)){n.classList.add('old');n.setAttribute('aria-hidden','true');b.append(n);n.animate([{opacity:1},{opacity:0}],{duration:520,easing:'ease-in-out',fill:'both'}).onfinish=()=>n.remove()}
  if(S.menu)document.querySelectorAll('.bye').forEach(e=>e.remove());if(gone)fadeMenu(gone);
- for(const e of app.querySelectorAll('.skip,#main,.ft'))e.toggleAttribute('inert',S.menu);document.documentElement.lang=S.lang;fit();ink();rails();buybar()}
+ for(const e of app.querySelectorAll('.skip,#main,.ft'))e.toggleAttribute('inert',S.menu);document.documentElement.lang=S.lang;fit();ink();rails();buybar();ahead()}
+/* Photos. Once the ones on screen are in, the rest of the page loads three at a time, so scrolling and swiping never wait. A photo that fails, or hangs, is asked for again. */
+const refetch=i=>{if(i.isConnected&&!i.naturalWidth)i.src=i.getAttribute('src')},tries=new WeakMap(),since=new WeakMap(),wide=e=>e.clientWidth>1,todo=i=>!(i.complete&&i.naturalWidth);
+const near=i=>{const r=i.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth},thrifty=()=>{const c=navigator.connection;return !!c&&(c.saveData||/2g/.test(c.effectiveType||''))};
+let turn=0,busy=null;
+function ahead(){const me=++turn,all=[...app.querySelectorAll('img')].filter(i=>wide(i)&&todo(i));
+ if(typeof AVG==='object')for(const i of document.querySelectorAll('img'))if(todo(i)){const c=AVG[(i.getAttribute('src')||'').split('/').pop()];if(c)i.style.backgroundColor=c}
+ if(busy)busy.disconnect();if('IntersectionObserver' in window){busy=new IntersectionObserver(l=>{for(const e of l)if(e.isIntersecting){busy.unobserve(e.target);e.target.querySelectorAll('img').forEach(i=>{if(wide(i))i.loading='eager'})}},{rootMargin:'500px 0px'});app.querySelectorAll('.rail,.gal ul').forEach(e=>busy.observe(e))}
+ if(thrifty())return;const line=all.filter(i=>i.loading==='lazy'&&!i.matches('.peek')),done=i=>new Promise(r=>{if(!todo(i))return r();for(const k of ['load','error'])i.addEventListener(k,r,{once:true})}),
+  next=()=>{if(me!==turn)return;const i=line.find(i=>!i.busy&&i.isConnected&&todo(i));if(!i)return;i.busy=true;i.loading='eager';done(i).then(next)};
+ Promise.race([Promise.all(all.filter(near).map(done)),new Promise(r=>setTimeout(r,5000))]).then(()=>{next();next();next()})}
+document.addEventListener('error',e=>{const i=e.target;if(i.nodeName!=='IMG')return;const n=tries.get(i)||0;if(n<5){tries.set(i,n+1);setTimeout(refetch,[400,1500,4000,9000,20000][n],i)}},true);
+document.addEventListener('load',e=>{const i=e.target;if(i.nodeName==='IMG'){tries.delete(i);i.style.backgroundColor=''}},true);
+const revive=()=>{if(!document.hidden)for(const i of document.images)if(i.complete&&i.getAttribute('src')&&!i.naturalWidth){tries.delete(i);refetch(i)}};
+addEventListener('online',revive);addEventListener('pageshow',revive);document.addEventListener('visibilitychange',revive);
+setInterval(()=>{if(document.hidden)return;for(const i of document.images)if(!i.complete&&wide(i)&&near(i)){const t=since.get(i);if(!t)since.set(i,Date.now());else if(Date.now()-t>25000&&t>0){since.set(i,-1);refetch(i)}}},5000);
 /* the phone menu's words leave first, then the dark panel fades to show the new page */
 function fadeMenu(h){document.querySelectorAll('.bye').forEach(e=>e.remove());const w=document.createElement('div');w.className=S.lang+' bye';w.setAttribute('aria-hidden','true');w.inert=true;h.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));w.append(h);document.body.append(w);
  for(const e of w.querySelectorAll('.hd>:not(nav),nav>*'))e.animate([{opacity:1},{opacity:0}],{duration:130,easing:'ease-out',fill:'both'});
@@ -232,7 +249,7 @@ const A={
  line(id,d){if((S.cart[id]||0)+ +d<1)return A.drop(id);put(id,+d);draw()},drop(id){const end=()=>{l.forEach(e=>e.remove());delete S.cart[id];store.set(S.cart);draw();if(byKey){const m=document.querySelector('dialog[open]')||D('main'),n=m.querySelector('[data-on^=drop],.empty a');if(n)n.focus()}},l=[...document.querySelectorAll(`[data-on="drop:${id}"]`)].map(b=>b.closest('li')).filter(e=>e.offsetHeight);if(calm()||!l.length)return end();Promise.all(l.map(e=>{e.style.overflow='hidden';return e.animate([{opacity:1,height:e.offsetHeight+'px'},{opacity:0,height:e.offsetHeight+'px',offset:.45},{opacity:0,height:0,paddingTop:0,paddingBottom:0}],{duration:420,easing:'ease',fill:'forwards'}).finished})).then(end,end)},
  qshot(d){S.qvShot=wrapi(S.qvShot+ +d,gal(P[S.qv]).length);draw()},qpick(i){S.qvShot=+i;draw()},
  quick(id){for(const [f] of gal(P[id]))if(IMG[f])new Image().src=IMG[f];S.qv=id;S.qvShot=0;S.qvQty=1;show('quickd')},cert(){show('certd')},ocert(){show('ocertd')},login(){S.menu=false;draw();show('logind')},openCart(){show('cartd')},menu(){S.menu=!S.menu;draw()},close(){closeAll()},
- toPick(){const m=D('pick');m.scrollIntoView({behavior:calm()?'auto':'smooth'});m.querySelector('h2').tabIndex=-1;m.querySelector('h2').focus({preventScroll:true})},
+ toPick(){const go=()=>{const m=D('pick');if(!m)return;m.scrollIntoView({behavior:calm()?'auto':'smooth'});m.querySelector('h2').tabIndex=-1;m.querySelector('h2').focus({preventScroll:true})};app.querySelector('[lit]')?setTimeout(go,150):go()},
  skip(){const m=D('main');m.tabIndex=-1;m.focus()}};
 /* back and forward return to the same spot; a new link starts at the top */
 if('scrollRestoration' in history)history.scrollRestoration='manual';let spot={},again=false;
@@ -249,6 +266,18 @@ document.addEventListener('click',e=>{const m=e.target.closest('.acc summary');i
  b.getAnimations().forEach(a=>a.cancel());d.open=true;d.classList.toggle('shutting',shut);const h1=shut?0:b.offsetHeight;b.style.overflow='hidden';
  const a=b.animate([{height:h0+'px',opacity:shut?1:Math.min(1,h0/Math.max(h1,1)),paddingBottom:h0?null:0},{height:h1+'px',opacity:shut?0:1,paddingBottom:shut?0:null}].map(k=>{if(k.paddingBottom===null)delete k.paddingBottom;return k}),{duration:shut?380:460,easing:'cubic-bezier(.3,.7,.1,1)'});
  a.onfinish=()=>{b.style.overflow='';if(shut){d.open=false;d.classList.remove('shutting')}}});
+/* Press colour. A finger has no hover, so whatever it presses takes its mouse-over look at once and fades back on release. A quick tap still shows it, a swipe that starts on a button does not. A mouse only needs it on the opening button. */
+{let b=null,t0=0,end=0,out=0,wait=0,kind='';const HOLD=140,TAP=280,
+ at=e=>{const q=e.target.closest&&e.target.closest(kind==='mouse'||!kind?'.hero .lnk':'a,button,summary');return q&&!q.disabled?q:null},
+ clear=q=>document.querySelectorAll('[lit]').forEach(x=>x!==q&&x.removeAttribute('lit')),
+ on=q=>{clearTimeout(out);clear(q);b=q;t0=performance.now();q.setAttribute('lit','')},
+ off=min=>{clearTimeout(wait);if(!b)return;b=null;end=performance.now();out=setTimeout(clear,Math.max(0,min-(end-t0)))};
+ document.addEventListener('pointerdown',e=>{kind=e.pointerType;const q=at(e);if(!q||e.button)return;clearTimeout(wait);kind==='mouse'?on(q):wait=setTimeout(()=>on(q),70)},true);
+ addEventListener('pointerup',()=>off(TAP),true);addEventListener('pointercancel',()=>off(0),true);addEventListener('blur',()=>off(0));addEventListener('pageshow',()=>{b=null;clear()});
+ addEventListener('keydown',()=>kind='',true);
+ document.addEventListener('click',e=>{if(!e.isTrusted)return;const q=at(e);if(!q)return;if(!q.hasAttribute('lit')&&performance.now()-end>150||kind!=='mouse'&&kind&&!q.hasAttribute('lit')){on(q);off(TAP)}
+  /* what makes the pressed thing itself disappear waits a moment, or it would be gone before the colour is seen */
+  const left=HOLD-(performance.now()-t0);if(kind!=='mouse'&&left>0&&q.matches('a[href^="#/"],[data-on^="buy:"],[data-on^="upadd"],[data-on^="drop:"]')){e.preventDefault();e.stopImmediatePropagation();setTimeout(()=>q.isConnected&&q.click(),left)}},true)}
 document.addEventListener('click',e=>{
  if(e.target.nodeName==='DIALOG'){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();return}
  const b=e.target.closest('[data-on]');if(b){const [f,...a]=b.dataset.on.split(':');A[f](...a);return}
@@ -288,3 +317,5 @@ function read(){
 addEventListener('hashchange',()=>{closeAll();read()});read();
 /* iPhone Safari shows :active styles only when the page listens for touches */
 document.addEventListener('touchstart',()=>{},{passive:true});
+/* the site's own lettering covers every word on it; the full set is fetched only when someone starts typing */
+const typing=e=>{if(!e.target.matches('input:not([type=radio],[type=checkbox]),textarea'))return;document.removeEventListener('focusin',typing);const l=document.createElement('link');l.rel='stylesheet';l.href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@300;400&family=Noto+Serif+TC:wght@300&family=Libre+Caslon+Display&display=swap";document.head.append(l)};document.addEventListener('focusin',typing);
