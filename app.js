@@ -92,7 +92,7 @@ const PAGES={
   <div class="act"><div class="qt"><span>${x.qty}</span>${step(S.qty,'qty',x.qty)}</div><button type="button" class="b1" data-on="addq:${p.id}">${x.add}</button><button type="button" class="b2" data-on="buy:${p.id}">${x.buy}</button></div>
   <p class="del">${x.ship}<br>${o('fin')} <a href="${link('policy','returns')}">${x.retl}</a></p>
   <div class="acc">${acc(isO?x.op.inT:x.acc.in,`<p>${x.inn[p.k]}</p>${isO?`<p><button type="button" class="tl" data-on="ocert">${x.op.cert}</button></p>`:''}`,1)+acc(x.acc.how,`<p>${o('how')}</p>`)+(isG?acc(x.gp.mindT,`<p>${x.gp.mind}</p>`):'')+acc(x.acc.keep,`<p>${o('keep')}</p>`)+(isO?'':acc(x.acc.trad,`<p>${o('trad')}</p><p class="fine">${x.disc}</p>`))}${acc(x.acc.ship,`<p>${x.shipacc}</p><p>${o('fin')}</p><p><a href="${link('policy','shipping')}">${x.shipl}</a> <a href="${link('policy','returns')}">${x.retl}</a></p>`)}</div>
-  ${p.sku?`<p class="sku">${x.sku} ${p.sku}</p>`:''}</section></div>
+  ${p.sku?`<p class="sku">${x.sku} ${p.sku}</p>`:''}${pair?'':`<p class="fine tm">${x.tm}</p>`}</section></div>
   ${isO?opress():isG?five():`<section class="ings pd"><h2>${x.every}</h2><ul class="tiles rail ${p.k}"${tab()}>${x.hm.ing.map((g,i)=>p.k==='a'&&i===3?'':tile(g,i)).join('')}</ul>${pg}</section>`}
   <div class="bb"><div><span>${x.size(p)}</span><b>${money(p.price)}</b></div><button type="button" class="b1" data-on="addq:${p.id}">${x.add}</button></div>
   <section class="wrap rel"><h2>${x.also}</h2><ul class="grid rail"${tab()}>${rel.map(p=>card(p)).join('')}</ul>${pg}</section></main>`},
