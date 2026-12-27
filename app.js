@@ -147,11 +147,17 @@ const make=h=>{const e=document.createElement('template');e.innerHTML=h;return e
 const pic=b=>{const i=b.querySelector('img:not(.old,.old *)');return i?i.getAttribute('src'):''};
 function draw(fresh){
  const c=make(`<div class="${S.lang} pg ${S.menu?'menu-open':''}" lang="${S.lang}">${header(S.page==='home')+PAGES[S.page]()+footer()}</div>`);
+ const shut=!S.menu&&!calm()&&app.querySelector('.hd.open'),gone=shut&&phone()&&shut.cloneNode(true);
  const was=fresh||calm()?[]:[...document.querySelectorAll('.stage,.gal .zb,dialog[open] .main')].map(b=>[b,b.firstElementChild,pic(b)]).map(([b,n,p])=>[b,n.cloneNode(true),p]);
  fresh?app.replaceChildren(c):kids(app,c);
  for(const k in DLG){const d=D(k);d.className=S.lang+(k==='quickd'&&P[S.qv]&&P[S.qv].k==='o'?' ol':'');d.lang=S.lang;d.setAttribute('aria-label',k==='ocertd'?t().op.certT:t().dl[k.slice(0,-1)]);if(d.open)kids(d,make(DLG[k]()))}
  for(const [b,n,p] of was)if(b.isConnected&&p!==pic(b)){n.classList.add('old');n.setAttribute('aria-hidden','true');b.append(n);n.animate([{opacity:1},{opacity:0}],{duration:520,easing:'ease-in-out',fill:'both'}).onfinish=()=>n.remove()}
+ if(S.menu)document.querySelectorAll('.bye').forEach(e=>e.remove());if(gone)fadeMenu(gone);
  document.documentElement.lang=S.lang;fit();ink();rails();buybar()}
+/* the phone menu's words leave first, then the dark panel fades to show the new page */
+function fadeMenu(h){document.querySelectorAll('.bye').forEach(e=>e.remove());const w=document.createElement('div');w.className=S.lang+' bye';w.setAttribute('aria-hidden','true');w.inert=true;h.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));w.append(h);document.body.append(w);
+ for(const e of w.querySelectorAll('.hd>:not(nav),nav>*'))e.animate([{opacity:1},{opacity:0}],{duration:130,easing:'ease-out',fill:'both'});
+ w.animate([{opacity:1},{opacity:0}],{duration:300,delay:110,easing:'ease-in-out',fill:'both'}).onfinish=()=>w.remove()}
 /* the arrows and lines on a photo turn dark or light to suit what is behind them */
 const lum=(r,g,b)=>{const f=v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4;return .2126*f(r)+.7152*f(g)+.0722*f(b)};
 /* how light or dark the photo is behind each control: [contrast in black, contrast in white] */
