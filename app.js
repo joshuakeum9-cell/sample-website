@@ -1,3 +1,5 @@
+/* The English version is complete but switched off. Change false to true to bring back its button and its pages. */
+const ENGLISH=false;
 const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const P={};
@@ -32,9 +34,9 @@ const tile=(g,i)=>`<li><img src="${IMG['i_'+ING[i]+'.webp']}" alt="${esc(g[4])}"
 const rise=l=>l.map((s,i)=>`<span class="ln" style="--i:${i}">${s}</span>`).join(' ');
 /* shared parts */
 const skip=()=>`<button type="button" class="skip" data-on="skip">${t().skip}</button>`;
-function header(over){const x=t(),o=S.lang==='en'?'ko':'en',here=location.hash.replace(/^#\/(en|ko)/,'')||'',lang=`<a class="lg" href="#/${o}${/^\//.test(here)?here:''}" lang="${o}">${x.other}</a>`;
+function header(over){const x=t(),o=S.lang==='en'?'ko':'en',here=location.hash.replace(/^#\/(en|ko)/,'')||'',lang=!ENGLISH?'':`<a class="lg" href="#/${o}${/^\//.test(here)?here:''}" lang="${o}">${x.other}</a>`;
  const nav=Object.entries(x.nav).map(([k,v])=>`<a href="${link(k)}" ${S.page===k||(S.page==='product'&&k===HOMEOF[P[S.arg].k])?'aria-current="page"':''}>${v}</a>`).join('');
- return skip()+`<header class="hd ${!over||S.menu?'plain':S.stuck?'plain float':'over'} ${S.menu?'open':''} ${over?'':'flow'}"><button type="button" class="mb only-m" data-on="menu" aria-expanded="${S.menu}" aria-controls="nav">${S.menu?x.close:x.menu}</button><nav id="nav" aria-label="${x.mainnav}">${nav}<span class="only-m">${lang}</span><button type="button" class="only-m" data-on="login">${x.login}</button></nav><a class="logo" href="${link('home')}"><img src="${IMG[S.menu||over&&!S.stuck?'mark_w.svg':'mark_k.svg']}" alt="YAEL" width="110" height="52"></a><div class="tools"><span class="not-m">${lang}</span><button type="button" class="not-m" data-on="login">${x.login}</button><button type="button" data-on="openCart">${x.cart} <span class="num">${count()}</span></button></div></header>`}
+ return skip()+`<header class="hd ${!over||S.menu?'plain':S.stuck?'plain float':'over'} ${S.menu?'open':''} ${over?'':'flow'}"><button type="button" class="mb only-m" data-on="menu" aria-expanded="${S.menu}" aria-controls="nav">${S.menu?x.close:x.menu}</button><nav id="nav" aria-label="${x.mainnav}">${nav}${lang&&`<span class="only-m">${lang}</span>`}<button type="button" class="only-m" data-on="login">${x.login}</button></nav><a class="logo" href="${link('home')}"><img src="${IMG[S.menu||over&&!S.stuck?'mark_w.svg':'mark_k.svg']}" alt="YAEL" width="110" height="52"></a><div class="tools">${lang&&`<span class="not-m">${lang}</span>`}<button type="button" class="not-m" data-on="login">${x.login}</button><button type="button" data-on="openCart">${x.cart} <span class="num">${count()}</span></button></div></header>`}
 const field=(id,label,type='text',ac='',opt)=>`<div class="fld"><label for="${id}">${label}</label><input id="${id}" name="${id}" type="${type}" ${ac?`autocomplete="${ac}"`:''} ${opt?'':'required'} aria-describedby="${id}-e"><p class="err" id="${id}-e"></p></div>`;
 const ask=()=>{const x=t();return `<form class="ask" data-form="ask" novalidate>${field('fn',x.full,'text','name')}${field('em',x.email,'email','email')}<div class="fld"><label for="ms">${x.msg}</label><textarea id="ms" rows="4" required aria-describedby="ms-e"></textarea><p class="err" id="ms-e"></p></div><button type="submit" class="b1">${x.send}</button><p role="status"></p></form>`};
 const call=()=>{const x=t();return `<section class="call"><div class="in"><div><h2>${x.callT}</h2><a class="tel" href="tel:+18445003333">844-500-3333</a><a class="mail" href="mailto:yaelgongjindan@gmail.com">yaelgongjindan@gmail.com</a></div>${ask()}</div></section>`};
@@ -221,6 +223,7 @@ const title=()=>{const x=t(),{page,arg}=S;return(page==='home'?'':(page==='produ
 let prev='',started=false;
 function read(){
  let h=location.hash.slice(1);const old={en:'/en',ko:'/ko','en-product':'/en/product/a30','ko-product':'/ko/product/a30'};h=old[h]||h||'/ko';
+ if(!ENGLISH&&/^\/en(\/|$)/.test(h)){location.replace('#'+h.replace('/en','/ko'));return}
  let [,lang,page='home',arg='']=h.split('/');if(!T[lang])lang='ko';if(!PAGES[page])page='home';
  if(page==='product'&&!P[arg])arg='a30';if(page==='policy'&&!T.en.pol[arg])arg='shipping';
  const key=page+arg,same=key===prev,y=scrollY,back=!linked&&started?spot[location.hash]||0:0;linked=false;here=location.hash;S.stuck=page==='home'&&(same?y:back)>innerHeight*.82;if(!same)S.qty=1
