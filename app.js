@@ -1,5 +1,9 @@
 /* The English version is complete but switched off. Change false to true to bring back its button and its pages. */
 const ENGLISH=false;
+/* Night mode follows the phone's or computer's own setting: photos on a plain light backdrop get a dimmed backdrop, and the black marks turn white. */
+const dusk=matchMedia('(prefers-color-scheme:dark)'),DAY={...IMG},DAYTONE={...TONE},MARK={'mark_k.svg':'mark_w.svg','hanja_k.svg':'hanja_w.svg'};
+function daylight(){for(const n in DAY){const m=dusk.matches&&(MARK[n]||(DAY['n_'+n]?'n_'+n:''));IMG[n]=DAY[m||n];if(DAYTONE[n])TONE[n]=m?'#6B645C':DAYTONE[n]}}
+daylight();dusk.addEventListener('change',()=>{daylight();draw()});
 const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const P={};
