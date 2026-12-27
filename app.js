@@ -28,7 +28,9 @@ const step=(q,fn,label)=>`<div class="step" role="group" aria-label="${esc(label
 const boxImg=(p,on)=>{if(p.k==='g'||p.k==='o')return `<img class="ful" data-k="${p.id}" src="${IMG[p.id+'.webp']}" alt="${esc(full(p))}">`;return `<img class="ful mid" data-k="${p.id}" src="${IMG[(on?'st_':'cd_')+p.id+'.webp']}" alt="${esc(full(p))}">`};
 const shot=(p,i)=>{const [f,a,m]=gal(p)[i];return f==='stage'?`<span class="shot stg">${boxImg(p,true)}</span>`:`<span class="shot ${m||''}"${TONE[f]?` style="background:${TONE[f]}"`:''}><img src="${IMG[f]}" alt="${esc(t().g[a])}"></span>`};
 const TH={o1:'o1_t.webp',o2:'o2_t.webp'};
-const thumb=p=>`<span class="th ${TH[p.id]?'full':''}"><img src="${IMG[TH[p.id]||(/[ab]/.test(p.k)?'th_':'')+p.id+'.webp']}" alt=""></span>`;
+const thumb=p=>`<span class="th full"><img src="${IMG[TH[p.id]||'th_'+p.id+'.webp']}" alt=""></span>`;
+/* on phones these rows swipe sideways, with a thin line that shows how far along you are */
+const pg='<div class="pline" aria-hidden="true"><i></i></div>',phone=()=>matchMedia('(max-width:900px)').matches,tab=()=>phone()?' tabindex="0"':'';
 const tile=(g,i)=>`<li><img src="${IMG['i_'+ING[i]+'.webp']}" alt="${esc(g[4])}" loading="lazy"><p><span class="hj" lang="zh-Hant">${g[0]}</span><span class="nm">${g[1]}</span></p></li>`;
 /* headline lines, one after another */
 const rise=l=>l.map((s,i)=>`<span class="ln" style="--i:${i}">${s}</span>`).join(' ');
@@ -36,10 +38,10 @@ const rise=l=>l.map((s,i)=>`<span class="ln" style="--i:${i}">${s}</span>`).join
 const skip=()=>`<button type="button" class="skip" data-on="skip">${t().skip}</button>`;
 function header(over){const x=t(),o=S.lang==='en'?'ko':'en',here=location.hash.replace(/^#\/(en|ko)/,'')||'',lang=!ENGLISH?'':`<a class="lg" href="#/${o}${/^\//.test(here)?here:''}" lang="${o}">${x.other}</a>`;
  const nav=Object.entries(x.nav).map(([k,v])=>`<a href="${link(k)}" ${S.page===k||(S.page==='product'&&k===HOMEOF[P[S.arg].k])?'aria-current="page"':''}>${v}</a>`).join('');
- return skip()+`<header class="hd ${!over||S.menu?'plain':S.stuck?'plain float':'over'} ${S.menu?'open':''} ${over?'':'flow'}"><button type="button" class="mb only-m" data-on="menu" aria-expanded="${S.menu}" aria-controls="nav">${S.menu?x.close:x.menu}</button><nav id="nav" aria-label="${x.mainnav}">${nav}${lang&&`<span class="only-m">${lang}</span>`}<button type="button" class="only-m" data-on="login">${x.login}</button></nav><a class="logo" href="${link('home')}"><img src="${IMG[S.menu||over&&!S.stuck?'mark_w.svg':'mark_k.svg']}" alt="YAEL" width="110" height="52"></a><div class="tools">${lang&&`<span class="not-m">${lang}</span>`}<button type="button" class="not-m" data-on="login">${x.login}</button><button type="button" data-on="openCart">${x.cart} <span class="num">${count()}</span></button></div></header>`}
+ return skip()+`<header class="hd ${!over||S.menu?'plain':S.stuck?'plain float':'over'} ${S.menu?'open':''} ${over?'':'flow'}"><button type="button" class="mb only-m" data-on="menu" aria-expanded="${S.menu}" aria-controls="nav">${S.menu?x.close:x.menu}</button><nav id="nav" aria-label="${x.mainnav}">${nav}${lang&&`<span class="only-m">${lang}</span>`}<button type="button" class="only-m" data-on="login">${x.login}</button><span class="only-m mft"><a href="tel:+18445003333">844-500-3333</a><a href="mailto:yaelgongjindan@gmail.com">yaelgongjindan@gmail.com</a></span></nav><a class="logo" href="${link('home')}"><img src="${IMG[S.menu||over&&!S.stuck?'mark_w.svg':'mark_k.svg']}" alt="YAEL" width="110" height="52"></a><div class="tools">${lang&&`<span class="not-m">${lang}</span>`}<button type="button" class="not-m" data-on="login">${x.login}</button><button type="button" data-on="openCart">${x.cart} <span class="num">${count()}</span></button></div></header>`}
 const field=(id,label,type='text',ac='',opt)=>`<div class="fld"><label for="${id}">${label}</label><input id="${id}" name="${id}" type="${type}" ${ac?`autocomplete="${ac}"`:''} ${opt?'':'required'} aria-describedby="${id}-e"><p class="err" id="${id}-e"></p></div>`;
 const ask=()=>{const x=t();return `<form class="ask" data-form="ask" novalidate>${field('fn',x.full,'text','name')}${field('em',x.email,'email','email')}<div class="fld"><label for="ms">${x.msg}</label><textarea id="ms" rows="4" required aria-describedby="ms-e"></textarea><p class="err" id="ms-e"></p></div><button type="submit" class="b1">${x.send}</button><p role="status"></p></form>`};
-const call=()=>{const x=t();return `<section class="call"><div class="in"><div><h2>${x.callT}</h2><a class="tel" href="tel:+18445003333">844-500-3333</a><a class="mail" href="mailto:yaelgongjindan@gmail.com">yaelgongjindan@gmail.com</a></div>${ask()}</div></section>`};
+const call=()=>{const x=t();return `<section class="call"><div class="in"><div><h2>${x.callT}</h2><a class="tel" href="tel:+18445003333">844-500-3333</a><a class="mail" href="mailto:yaelgongjindan@gmail.com">yaelgongjindan@gmail.com</a><a class="b1 only-m wr" href="${link('contact')}">${x.callB}</a></div>${ask()}</div></section>`};
 function footer(){const x=t();
  return `<footer class="ft"><div class="in"><div class="fbrand"><img src="${IMG['mark_w.svg']}" alt="YAEL" width="150" height="71"><img class="hj3" src="${IMG['hanja_w.svg']}" alt="供辰丹" width="118" height="37"></div>
  <nav aria-label="${x.hm.fnav}"><ul>${Object.entries(x.nav).map(([k,v])=>`<li><a href="${link(k)}">${v}</a></li>`).join('')}</ul><ul>${Object.entries(x.legal).map(([k,v])=>`<li><a href="${link('policy',k)}">${v}</a></li>`).join('')}</ul></nav>
@@ -76,7 +78,7 @@ const PAGES={
   <ul class="grid ${six?'six':''}">${l.map(p=>card(p,pair(p)&&six)).join('')}</ul></main>`},
  product(){const x=t(),p=P[S.arg],g=gal(p),sib=Object.values(P).filter(q=>q.k===p.k),ok=p.k==='a'?'b':'a',isG=p.k==='g',isO=p.k==='o',pair=isG||isO,o=k=>isO?x.op[k]:isG?x.gp[k]:x[k],rel=isO?[sib.find(q=>q.id!==p.id),P.a30,P.g1200]:isG?[P.a30,P.b30,P.o2]:[P[ok+p.n],P.g1200,P.o2];
   const acc=(h,b,open)=>`<details ${open?'open':''}><summary>${h}</summary><div>${b}</div></details>`;
-  return `<main id="main" class="${isO?'ol':''}"><div class="pdp"><section class="gal" aria-label="${x.hm.galL}"><ul${matchMedia('(max-width:900px)').matches?` tabindex="0"`:''}>${g.map((s,i)=>`<li class="${s[2]||''}"><div class="zb">${shot(p,i)}</div></li>`).join('')}</ul></section>
+  return `<main id="main" class="${isO?'ol':''}"><div class="pdp"><section class="gal" aria-label="${x.hm.galL}"><ul${tab()}>${g.map((s,i)=>`<li class="${s[2]||''}"><div class="zb">${shot(p,i)}</div></li>`).join('')}</ul><div class="gl" aria-hidden="true">${g.map(()=>'<i></i>').join('')}</div></section>
   <section class="buy"><h1>${x.name[p.k]}</h1>
   ${pair?'':`<div class="kinds" role="group" aria-label="${x.hm.kindL}">${['a','b'].map(k=>`<button type="button" data-on="goto:${k+p.n}" aria-pressed="${p.k===k}">${x.kind[k]}</button>`).join('')}</div>`}
   <div class="rows" role="group" aria-label="${pair?o('sizeL'):x.hm.sizeL}">${sib.map(q=>`<button type="button" data-on="goto:${q.id}" aria-pressed="${q.id===p.id}"><span class="rs">${x.size(q)}</span>${x.each(q)?`<span class="re">${x.each(q)}</span>`:''}<span class="rp">${money(q.price)}</span></button>`).join('')}</div>
@@ -85,11 +87,12 @@ const PAGES={
   <p class="del">${x.ship}<br>${o('fin')} <a href="${link('policy','returns')}">${x.retl}</a></p>
   <div class="acc">${acc(isO?x.op.inT:x.acc.in,`<p>${x.inn[p.k]}</p>${p.k==='a'?`<p><a href="https://ea6a2dd0-199e-4f7c-8559-aef7209f0a60.usrfiles.com/ugd/ea6a2d_da89b85308914edb8bf1a93e33b8a36d.pdf" target="_blank" rel="noopener">${x.pdf}</a></p>`:''}${isO?`<p><button type="button" class="tl" data-on="ocert">${x.op.cert}</button></p>`:''}`,1)+acc(x.acc.how,`<p>${o('how')}</p>`)+(isG?acc(x.gp.mindT,`<p>${x.gp.mind}</p>`):'')+acc(x.acc.keep,`<p>${o('keep')}</p>`)+(isO?'':acc(x.acc.trad,`<p>${o('trad')}</p><p class="fine">${x.disc}</p>`))}${acc(x.acc.ship,`<p>${x.shipacc}</p><p>${o('fin')}</p><p><a href="${link('policy','shipping')}">${x.shipl}</a> <a href="${link('policy','returns')}">${x.retl}</a></p>`)}</div>
   ${p.sku?`<p class="sku">${x.sku} ${p.sku}</p>`:''}</section></div>
-  ${isO?opress():isG?five():`<section class="ings pd"><h2>${x.every}</h2><ul class="tiles ${p.k}">${x.hm.ing.map((g,i)=>p.k==='a'&&i===3?'':tile(g,i)).join('')}</ul></section>`}
-  <section class="wrap rel"><h2>${x.also}</h2><ul class="grid">${rel.map(p=>card(p)).join('')}</ul></section></main>`},
+  ${isO?opress():isG?five():`<section class="ings pd"><h2>${x.every}</h2><ul class="tiles rail ${p.k}"${tab()}>${x.hm.ing.map((g,i)=>p.k==='a'&&i===3?'':tile(g,i)).join('')}</ul>${pg}</section>`}
+  <div class="bb"><div><span>${x.size(p)}</span><b>${money(p.price)}</b></div><button type="button" class="b1" data-on="addq:${p.id}">${x.add}</button></div>
+  <section class="wrap rel"><h2>${x.also}</h2><ul class="grid rail"${tab()}>${rel.map(p=>card(p)).join('')}</ul>${pg}</section></main>`},
  gongjindan(){const x=t(),h=x.hm;return `<main id="main"><section class="split gj"><div class="tx"><h1>${x.gj.h.join('<br>')}</h1><p>${x.gj.p}</p><button type="button" class="b1" data-on="toPick">${h.cta}</button></div><img src="${IMG['caps.webp']}" alt="${x.g.caps}"></section>
   ${jbuy()}
-  <section class="ings"><h2>${h.ingH}</h2>${h.ing.slice(0,4).map((g,i)=>`<article class="feat f${i}"><figure><img src="${IMG['i_'+ING[i]+'.webp']}" alt="${esc(g[4])}" loading="lazy"><figcaption class="hj" lang="zh-Hant">${g[0]}</figcaption></figure><div class="tx"><h3>${g[2]}</h3><p>${g[3]}</p></div></article>`).join('')}
+  <section class="ings"><h2>${h.ingH}</h2><div class="feats rail" role="group" aria-label="${x.more4}"${tab()}>${h.ing.slice(0,4).map((g,i)=>`<article class="feat f${i}"><figure><img src="${IMG['i_'+ING[i]+'.webp']}" alt="${esc(g[4])}" loading="lazy"><figcaption class="hj" lang="zh-Hant">${g[0]}</figcaption></figure><div class="tx"><h3>${g[2]}</h3><p>${g[3]}</p></div></article>`).join('')}</div>${pg}
   <ul class="tiles">${h.ing.slice(4).map((g,i)=>tile(g,i+4)).join('')}</ul></section>
   <section class="hist"><img src="${IMG['books.webp']}" alt="${h.hiAlt}" loading="lazy"><div class="in"><h2>${h.hiH}</h2><div>${h.hiP.map(s=>`<p>${s}</p>`).join('')}</div></div></section>
   <section class="how"><img src="${IMG['basket.webp']}" alt="${x.g.basket}" loading="lazy"><div class="tx"><h2>${h.howH}</h2><ol>${h.howP.map(s=>`<li>${s}</li>`).join('')}</ol></div></section>
@@ -148,18 +151,34 @@ function draw(fresh){
  fresh?app.replaceChildren(c):kids(app,c);
  for(const k in DLG){const d=D(k);d.className=S.lang+(k==='quickd'&&P[S.qv]&&P[S.qv].k==='o'?' ol':'');d.lang=S.lang;d.setAttribute('aria-label',k==='ocertd'?t().op.certT:t().dl[k.slice(0,-1)]);if(d.open)kids(d,make(DLG[k]()))}
  for(const [b,n,p] of was)if(b.isConnected&&p!==pic(b)){n.classList.add('old');n.setAttribute('aria-hidden','true');b.append(n);n.animate([{opacity:1},{opacity:0}],{duration:520,easing:'ease-in-out',fill:'both'}).onfinish=()=>n.remove()}
- document.documentElement.lang=S.lang;fit();ink()}
+ document.documentElement.lang=S.lang;fit();ink();rails();buybar()}
 /* the arrows and lines on a photo turn dark or light to suit what is behind them */
 const lum=(r,g,b)=>{const f=v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4;return .2126*f(r)+.7152*f(g)+.0722*f(b)};
-function ink(){const q=D('quickd').querySelector('.qg'),i=q&&q.querySelector('.main img:not(.old,.old *)');if(!i)return;
- if(!i.complete||!i.naturalWidth){i.addEventListener('load',ink,{once:true});return}
- const m=i.getBoundingClientRect();if(!m.width)return;
+/* how light or dark the photo is behind each control: [contrast in black, contrast in white] */
+function tones(i,els,cut){
+ const m=i.getBoundingClientRect();if(!m.width)return null;
  const cs=getComputedStyle(i),px=parseFloat(cs.paddingLeft),py=parseFloat(cs.paddingTop),w=m.width-2*px,h=m.height-2*py,k=Math[cs.objectFit==='contain'?'min':'max'](w/i.naturalWidth,h/i.naturalHeight),[ox,oy]=cs.objectPosition.split(' ').map(v=>parseFloat(v)/100),iw=i.naturalWidth*k,ih=i.naturalHeight*k;
  const c=document.createElement('canvas');c.width=m.width;c.height=m.height;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle=getComputedStyle(i.parentNode).backgroundColor;g.fillRect(0,0,m.width,m.height);g.drawImage(i,px+(w-iw)*ox,py+(i.matches('.mid')?Math.max(h-ih,(h-ih)/2-.0775*w):(h-ih)*oy),iw,ih);
- const D0=lum(23,17,15),L0=lum(237,238,233),els=[...q.querySelectorAll('.nv .ar,.nv .dots')];
- const z=els.map(e=>{const r=e.getBoundingClientRect(),s=e.matches('.ar')?14:0,d=g.getImageData(r.left-m.left+s,r.top-m.top+14,r.width-2*s,r.height-28).data,v=[];for(let n=0;n<d.length;n+=16)v.push(lum(d[n],d[n+1],d[n+2]));v.sort((a,b)=>a-b);return [(v[v.length*.1|0]+.05)/(D0+.05),(L0+.05)/(v[v.length*.9|0]+.05)]});
+ const D0=lum(23,17,15),L0=lum(237,238,233);
+ return els.map(e=>{const r=e.getBoundingClientRect(),s=e.matches('.ar')?14:0,d=g.getImageData(cut?0:r.left-m.left+s,r.top-m.top+cut0(cut),cut?m.width:r.width-2*s,Math.max(1,r.height-2*cut0(cut))).data,v=[];for(let n=0;n<d.length;n+=16)v.push(lum(d[n],d[n+1],d[n+2]));v.sort((a,b)=>a-b);return [(v[v.length*.1|0]+.05)/(D0+.05),(L0+.05)/(v[v.length*.9|0]+.05)]})}
+const cut0=c=>c?0:14;
+function ink(){const q=D('quickd').querySelector('.qg'),i=q&&q.querySelector('.main img:not(.old,.old *)');if(!i)return;
+ if(!i.complete||!i.naturalWidth){i.addEventListener('load',ink,{once:true});return}
+ const els=[...q.querySelectorAll('.nv .ar,.nv .dots')],z=tones(i,els);if(!z)return;
  const low=[0,1].map(n=>Math.min(...z.map(v=>v[n]))),one=low[0]>=low[1]?0:1,veil=low[one]<3;
  const d=D('quickd');d.dataset.veil=+veil;d.dataset.ink=veil||one?'lt':'dk';if(d.classList.contains('now')){d.offsetWidth;getComputedStyle(els[0]).color;requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.remove('now')))}}
+/* phone rails and the product gallery */
+function rails(){if(!phone())return;
+ for(const e of app.querySelectorAll('.rail')){const l=e.nextElementSibling.firstElementChild,w=e.scrollWidth;if(!w)continue;l.style.width=e.clientWidth/w*100+'%';l.style.transform=`translateX(${e.scrollLeft/e.clientWidth*100}%)`}
+ const u=app.querySelector('.gal ul');if(!u)return;const n=Math.min(u.children.length-1,Math.round(u.scrollLeft/u.clientWidth)),g=u.nextElementSibling,i=u.children[n].querySelector('img:not(.old,.old *)');
+ [...g.children].forEach((e,j)=>e.toggleAttribute('data-now',j===n));
+ if(!i||Math.abs(u.scrollLeft-n*u.clientWidth)>2)return;if(!i.complete||!i.naturalWidth){i.addEventListener('load',rails,{once:true});return}
+ const z=g.dataset.key===i.src?null:tones(i,[g],1);if(z){g.dataset.key=i.src;g.dataset.ink=z[0][0]>=z[0][1]?'dk':'lt';g.dataset.veil=+(Math.max(...z[0])<3)}}
+let rq=0;const railq=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;rails()})};
+document.addEventListener('scroll',e=>{if(e.target.matches&&e.target.matches('.rail,.gal ul'))railq()},{capture:true,passive:true});addEventListener('resize',railq);
+/* phone buy bar: appears once the main buttons have scrolled away */
+const buybar=()=>{const a=app.querySelector('.buy .act'),f=app.querySelector('.ft'),h=document.documentElement;h.toggleAttribute('data-bar',!!a&&phone()&&a.getBoundingClientRect().bottom<64&&f.getBoundingClientRect().top>innerHeight)};
+addEventListener('scroll',buybar,{passive:true});addEventListener('resize',buybar);
 addEventListener('resize',()=>ink());
 const fit=()=>{const b=app.querySelector('.buy');if(b)b.style.setProperty('--bh',b.offsetHeight+'px')};
 addEventListener('resize',fit);document.addEventListener('toggle',fit,true);
@@ -172,7 +191,7 @@ const wrapi=(i,n)=>(i+n)%n;
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* motion: below the first screen, each photo uncovers and each text rises once, as it comes into view */
 let seen=null;
-const PHOTO='.ings .lay,.feat img,.tiles img,.hist>img,.how>img,.ng1>img,.ng2 .rm,.gkt>img,.split>img,.duo img,.ofarm>img,.opress>img,.ovis>img,.makes img',TEXT='.say>*,.panel,.ings>h2,.feat .tx,.hist .in,.how .tx,.ng1 .tx,.gkt .tx,.proc h2,.steps li,.hcols li,.tiles p,.ofarm .tx,.opress .tx,.ovis .in,.why,.makes h2,.rel h2,.grid .card,.call .in';
+const PHOTO='.ings .lay,.feat img,.tiles:not(.rail) img,.hist>img,.how>img,.ng1>img,.ng2 .rm,.gkt>img,.split>img,.duo img,.ofarm>img,.opress>img,.ovis>img,.makes img',TEXT='.say>*,.panel,.ings>h2,.feat .tx,.hist .in,.how .tx,.ng1 .tx,.gkt .tx,.proc h2,.steps li,.hcols li,.tiles:not(.rail) p,.ofarm .tx,.opress .tx,.ovis .in,.why,.makes h2,.rel h2,.grid:not(.rail) .card,.pline,.call .in';
 function motion(first){
  if(seen)seen.disconnect();if(calm()||!('IntersectionObserver' in window))return;
  const m=D('main'),hold=new Map(),ease='cubic-bezier(.2,.65,.2,1)';if(!first)m.animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease-out'});
@@ -187,7 +206,7 @@ const A={
  add(id){put(id,1);closeAll();draw();show('cartd')},addq(id){put(id,S.qty);S.qty=1;draw();show('cartd')},qadd(id){put(id,S.qvQty);closeAll();draw();show('cartd')},
  buy(id){put(id,S.qty);S.qty=1;go(link('checkout'))},
  size(n){S.size=+n;draw()},gsize(n){S.gs=+n;draw()},osize(n){S.os=+n;draw()},upadd(){put('o1',1);draw()},kind(k){S.kind=k;draw()},filter(k){S.filter=k;draw();grid();const b=app.querySelector('.bar [aria-pressed=true]'),g=b.parentNode;g.scrollTo({left:b.offsetLeft-g.clientWidth/2+b.offsetWidth/2,behavior:calm()?'auto':'smooth'})},
- goto(id){S.arg=id;history.replaceState(null,'',link('product',id));draw();document.title=title()},
+ goto(id){S.arg=id;history.replaceState(null,'',link('product',id));draw();const u=app.querySelector('.gal ul');if(u&&phone())u.scrollTo({left:0,behavior:calm()?'auto':'smooth'});document.title=title()},
  qty(d){S.qty=Math.max(1,Math.min(99,S.qty+ +d));draw()},qqty(d){S.qvQty=Math.max(1,Math.min(99,S.qvQty+ +d));draw()},
  line(id,d){if((S.cart[id]||0)+ +d<1)return A.drop(id);put(id,+d);draw()},drop(id){const end=()=>{delete S.cart[id];store.set(S.cart);draw()},l=[...document.querySelectorAll(`[data-on="drop:${id}"]`)].map(b=>b.closest('li')).filter(e=>e.offsetHeight);if(calm()||!l.length)return end();Promise.all(l.map(e=>{e.style.overflow='hidden';return e.animate([{opacity:1,height:e.offsetHeight+'px'},{opacity:0,height:e.offsetHeight+'px',offset:.45},{opacity:0,height:0,paddingTop:0,paddingBottom:0}],{duration:420,easing:'ease',fill:'forwards'}).finished})).then(end,end)},
  qshot(d){S.qvShot=wrapi(S.qvShot+ +d,gal(P[S.qv]).length);draw()},qpick(i){S.qvShot=+i;draw()},
