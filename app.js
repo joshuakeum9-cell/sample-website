@@ -134,7 +134,7 @@ const DLG={
  quickd(){const x=t(),p=P[S.qv];if(!p)return '';const g=gal(p);return `${shut.replace('@@',x.close)}<div class="qg"><div class="main">${shot(p,S.qvShot)}</div><div class="nv"><button type="button" class="ar l" data-on="qshot:-1" aria-label="${x.prev}">${ico.l}</button><div class="dots">${g.map((_,i)=>`<button type="button" data-on="qpick:${i}" aria-label="${x.photo(i+1,g.length)}" ${i===S.qvShot?'aria-current="true"':''}></button>`).join('')}</div><button type="button" class="ar r" data-on="qshot:1" aria-label="${x.next}">${ico.r}</button></div></div>
   <div class="qi"><h2 id="qvt">${x.name[p.k]}</h2><p>${x.size(p)}</p><div class="price"><p>${money(p.price)}</p>${x.each(p)?`<p>${x.each(p)}</p>`:''}</div>${p.sku?`<p class="sku">${x.sku} ${p.sku}</p>`:''}<p>${x.note[p.k]}</p><div class="qt"><span>${x.qty}</span>${step(S.qvQty,'qqty',x.qty)}</div><button type="button" class="b1" data-on="qadd:${p.id}">${x.add}</button><a class="tl" href="${link('product',p.id)}">${x.details}</a></div>`},
  ocertd(){const x=t();return `${shut.replace('@@',x.close)}<div class="zc" tabindex="0" role="group" aria-label="${x.op.certT}"><img src="${IMG['ocert1.webp']}" alt="${x.op.certA[0]}"></div>`},
- certd(){const x=t();return `${shut.replace('@@',x.close)}<div class="zc" tabindex="0" role="group" aria-label="${x.dl.cert}"><img src="${IMG['certB.webp']}" alt="${x.hm.certAlt}"></div>`},
+ certd(){const x=t();return `${shut.replace('@@',x.close)}<div class="zc"><img src="${IMG['certB.webp']}" alt="${x.hm.certAlt}"></div>`},
  logind(){const x=t();return `${shut.replace('@@',x.close)}<h2>${x.loginT}</h2><p>${x.loginP}</p><a class="b1" href="https://www.yaelgongjindan.com" target="_blank" rel="noopener">${x.loginB}</a>`}};
 /* update the page in place */
 function morph(a,b){
@@ -168,15 +168,16 @@ const lum=(r,g,b)=>{const f=v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4;re
 function tones(i,els,cut){
  const m=i.getBoundingClientRect();if(!m.width)return null;
  const cs=getComputedStyle(i),px=parseFloat(cs.paddingLeft),py=parseFloat(cs.paddingTop),w=m.width-2*px,h=m.height-2*py,k=Math[cs.objectFit==='contain'?'min':'max'](w/i.naturalWidth,h/i.naturalHeight),[ox,oy]=cs.objectPosition.split(' ').map(v=>parseFloat(v)/100),iw=i.naturalWidth*k,ih=i.naturalHeight*k;
- const c=document.createElement('canvas');c.width=m.width;c.height=m.height;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle=getComputedStyle(i.parentNode).backgroundColor;g.fillRect(0,0,m.width,m.height);g.drawImage(i,px+(w-iw)*ox,py+(i.matches('.mid')?Math.max(h-ih,(h-ih)/2-.0775*w):(h-ih)*oy),iw,ih);
+ const c=document.createElement('canvas');c.width=m.width;c.height=m.height;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle=getComputedStyle(i.parentNode).backgroundColor;g.fillRect(0,0,m.width,m.height);g.drawImage(i,px+(w-iw)*ox,py+(isNaN(oy)?Math.max(h-ih,(h-ih)/2-.0775*w):(h-ih)*oy),iw,ih);
  const D0=lum(23,17,15),L0=lum(237,238,233);
  return els.map(e=>{const r=e.getBoundingClientRect(),s=e.matches('.ar')?14:0,d=g.getImageData(cut?0:r.left-m.left+s,r.top-m.top+cut0(cut),cut?m.width:r.width-2*s,Math.max(1,r.height-2*cut0(cut))).data,v=[];for(let n=0;n<d.length;n+=16)v.push(lum(d[n],d[n+1],d[n+2]));v.sort((a,b)=>a-b);return [(v[v.length*.1|0]+.05)/(D0+.05),(L0+.05)/(v[v.length*.9|0]+.05)]})}
 const cut0=c=>c?0:14;
 function ink(){const q=D('quickd').querySelector('.qg'),i=q&&q.querySelector('.main img:not(.old,.old *)');if(!i)return;
  if(!i.complete||!i.naturalWidth){i.addEventListener('load',ink,{once:true});return}
- const els=[...q.querySelectorAll('.nv .ar,.nv .dots')],z=tones(i,els);if(!z)return;
+ const d=D('quickd'),els=[...q.querySelectorAll('.nv .ar,.nv .dots')],over=phone()&&innerHeight>500,z=tones(i,over?[...els,d.querySelector('.shut')]:els);if(!z)return;
+ if(over){const v=z.pop();d.dataset.x=v[0]>=v[1]&&v[0]>=3?'dk':'lt';d.dataset.xveil=+(Math.max(...v)<3)}else{delete d.dataset.x;delete d.dataset.xveil}
  const low=[0,1].map(n=>Math.min(...z.map(v=>v[n]))),one=low[0]>=low[1]?0:1,veil=low[one]<3;
- const d=D('quickd');d.dataset.veil=+veil;d.dataset.ink=veil||one?'lt':'dk';if(d.classList.contains('now')){d.offsetWidth;getComputedStyle(els[0]).color;requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.remove('now')))}}
+ d.dataset.veil=+veil;d.dataset.ink=veil||one?'lt':'dk';if(d.classList.contains('now')){d.offsetWidth;getComputedStyle(els[0]).color;requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.remove('now')))}}
 /* phone rails and the product gallery */
 function rails(){if(!phone())return;
  for(const e of app.querySelectorAll('.rail')){const l=e.nextElementSibling.firstElementChild,w=e.scrollWidth;if(!w)continue;l.style.width=e.clientWidth/w*100+'%';l.style.transform=`translateX(${e.scrollLeft/e.clientWidth*100}%)`}
@@ -241,7 +242,20 @@ document.addEventListener('click',e=>{
  const l=e.target.closest('a[href^="#/"]');if(l){e.preventDefault();closeAll();go(l.getAttribute('href'))}});
 document.addEventListener('change',e=>{if(e.target.dataset.sel==='sort'){S.sort=e.target.value;draw();grid()}else if(e.target.name==='ship'){S.ship=e.target.value;draw()}});
 document.addEventListener('input',e=>{if('note' in e.target.dataset)S.note=e.target.value;const er=D(e.target.id+'-e');if(er&&er.textContent&&e.target.checkValidity()){er.textContent='';e.target.removeAttribute('aria-invalid')}});
-for(const k of ['quickd']){let x0=null,sw=false;const m=e=>e.target.closest('.main');D(k).addEventListener('dragstart',e=>e.preventDefault());D(k).addEventListener('pointerdown',e=>{sw=false;x0=m(e)?e.clientX:null});D(k).addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>36){sw=true;A.qshot(d<0?1:-1)}});D(k).addEventListener('click',e=>{const b=m(e);if(!b||sw){sw=false;return}const q=b.getBoundingClientRect();A.qshot(e.clientX<q.left+q.width/2?-1:1)})}
+/* Swiping. A swipe only counts when it is clearly sideways and goes about a third of the way, or is a quick flick of real length. */
+const swiped=(dx,dy,ms,w)=>{const a=Math.abs(dx);return a>Math.abs(dy)*1.4&&(a>w*.3||a>56&&a/ms>.4)};
+{let x0=null,y0=0,t0=0,sw=false,finger=false;const d=D('quickd'),m=e=>e.target.closest('.main');d.addEventListener('dragstart',e=>e.preventDefault());
+ d.addEventListener('pointerdown',e=>{sw=false;finger=e.pointerType==='touch';x0=m(e)&&e.isPrimary?e.clientX:null;y0=e.clientY;t0=e.timeStamp});d.addEventListener('pointercancel',()=>x0=null);
+ d.addEventListener('pointerup',e=>{if(x0===null)return;const b=m(e)||d.querySelector('.main'),dx=e.clientX-x0;if(Math.abs(dx)>8)sw=true;if(swiped(dx,e.clientY-y0,e.timeStamp-t0,b.clientWidth))A.qshot(dx<0?1:-1);x0=null});
+ d.addEventListener('click',e=>{const b=m(e);if(!b||sw||finger){sw=false;return}const q=b.getBoundingClientRect();A.qshot(e.clientX<q.left+q.width/2?-1:1)})}
+/* The photo rows on phones follow the finger, then settle on one photo. One swipe is never more than one photo. */
+{let g=null,run=0;const stops=u=>{const f=u.children[0].offsetLeft,m=u.scrollWidth-u.clientWidth,o=[];for(const c of u.children){const v=Math.min(c.offsetLeft-f,m);if(!o.length||v>o[o.length-1]+1)o.push(v)}return o};
+ const near=(o,x)=>o.reduce((b,v,i)=>Math.abs(v-x)<Math.abs(o[b]-x)?i:b,0);
+ const settle=(u,to)=>{const from=u.scrollLeft,t=performance.now(),ms=calm()?1:Math.min(520,300+Math.abs(to-from)*.6),me=++run;u.style.scrollSnapType='none';const f=n=>{if(me!==run)return;const k=Math.min(1,(n-t)/ms);u.scrollLeft=from+(to-from)*(1-(1-k)**3);if(k<1)requestAnimationFrame(f);else u.style.scrollSnapType=''};requestAnimationFrame(f)};
+ const end=(e,ok)=>{if(!g||e.pointerId!==g.id)return;const {u,o,at,x,y,t,on}=g,dx=e.clientX-x,step=o.length>1?o[1]-o[0]:1;g=null;if(!on)return;let to=at;if(ok&&swiped(dx,e.clientY-y,e.timeStamp-t,step))to=at-Math.sign(dx);settle(u,o[Math.max(0,Math.min(o.length-1,to))])};
+ app.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||!e.isPrimary||!phone())return;const u=e.target.closest('.rail,.gal ul');if(!u)return;const o=stops(u);g={u,o,id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,from:u.scrollLeft,at:near(o,u.scrollLeft),on:false}});
+ app.addEventListener('pointermove',e=>{if(!g||e.pointerId!==g.id)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;if(!g.on){if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)*1.2)return;g.on=true;g.t=Math.max(g.t,e.timeStamp-60);run++;g.from=g.u.scrollLeft+dx;g.u.style.scrollSnapType='none'}const {o,at}=g;g.u.scrollLeft=Math.max(o[Math.max(0,at-1)],Math.min(o[Math.min(o.length-1,at+1)],g.from-dx))});
+ app.addEventListener('pointerup',e=>{const on=g&&g.on;end(e,true);if(on){const no=c=>{c.preventDefault();c.stopPropagation()};addEventListener('click',no,{capture:true,once:true});setTimeout(()=>removeEventListener('click',no,true),60)}});app.addEventListener('pointercancel',e=>end(e,false))}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.menu){S.menu=false;draw();return}if(/^Arrow(Left|Right)$/.test(e.key)&&!/INPUT|TEXTAREA|SELECT/.test(e.target.nodeName)){const d=e.key==='ArrowLeft'?-1:1;if(D('quickd').open)A.qshot(d)}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,x=t();let bad=null;
  for(const i of f.querySelectorAll('input,textarea')){const er=D(i.id+'-e');if(!er)continue;const ok=i.checkValidity()&&(!i.required||i.value.trim());er.textContent=ok?'':i.type==='email'&&i.value?x.needmail:x.need;i.toggleAttribute('aria-invalid',!ok);if(!ok&&!bad)bad=i}
