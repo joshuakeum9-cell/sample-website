@@ -56,7 +56,7 @@ h1:focus,h2:focus,main:focus{outline:0}
 .say p{font-family:var(--disp);font-weight:300;font-size:clamp(22px,2.5vw,38px);line-height:1.75;max-width:23em;text-wrap:balance}.say p span{display:inline-block}.en .say p{font-weight:400;line-height:1.45}
 /* choose a box */
 .pick{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--paper2);scroll-margin-top:0}
-.stage{position:relative;min-height:min(900px,94vh);background-size:cover;background-position:50% 62%;overflow:hidden}
+.stage{position:relative;container-type:inline-size;min-height:max(min(900px,94vh),min(44vw,100vh - var(--hd)));background-size:cover;background-position:50% 62%;overflow:hidden}
 
 @keyframes rise{from{opacity:0;transform:translateX(-50%) translateY(16px)}}
 
@@ -132,7 +132,7 @@ form.ask{display:block;max-width:560px;width:100%;justify-self:end}.ask .fld:fir
 .shot>img{display:block;width:100%;height:100%;object-fit:cover}
 .shot.cut{background:var(--paper)}.shot.cut>img{object-fit:contain;padding:7%}
 .shot.fit{background:#fff}.shot.fit>img{object-fit:contain;padding:6%}.shot.doc{background:#fff}.shot.doc>img{padding:7% 9%}
-.stage .ful.mid{object-position:50% 46%}.card .ful.mid{object-position:50% 60%}.shot>.ful.mid{width:100%;height:100%;object-position:50% 46%}
+.stage .ful.mid{object-position:50% max(100%,50% - 7.75cqw)}.shot.stg{container-type:inline-size}.card .ful.mid{object-position:50% 60%}.shot>.ful.mid{width:100%;height:100%;object-position:50% max(100%,50% - 7.75cqw)}
 
 /* product cards */
 .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:88px 28px}

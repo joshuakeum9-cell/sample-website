@@ -155,7 +155,7 @@ function ink(){const q=D('quickd').querySelector('.qg'),i=q&&q.querySelector('.m
  if(!i.complete||!i.naturalWidth){i.addEventListener('load',ink,{once:true});return}
  const m=i.getBoundingClientRect();if(!m.width)return;
  const cs=getComputedStyle(i),px=parseFloat(cs.paddingLeft),py=parseFloat(cs.paddingTop),w=m.width-2*px,h=m.height-2*py,k=Math[cs.objectFit==='contain'?'min':'max'](w/i.naturalWidth,h/i.naturalHeight),[ox,oy]=cs.objectPosition.split(' ').map(v=>parseFloat(v)/100),iw=i.naturalWidth*k,ih=i.naturalHeight*k;
- const c=document.createElement('canvas');c.width=m.width;c.height=m.height;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle=getComputedStyle(i.parentNode).backgroundColor;g.fillRect(0,0,m.width,m.height);g.drawImage(i,px+(w-iw)*ox,py+(h-ih)*oy,iw,ih);
+ const c=document.createElement('canvas');c.width=m.width;c.height=m.height;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle=getComputedStyle(i.parentNode).backgroundColor;g.fillRect(0,0,m.width,m.height);g.drawImage(i,px+(w-iw)*ox,py+(i.matches('.mid')?Math.max(h-ih,(h-ih)/2-.0775*w):(h-ih)*oy),iw,ih);
  const D0=lum(23,17,15),L0=lum(237,238,233),els=[...q.querySelectorAll('.nv .ar,.nv .dots')];
  const z=els.map(e=>{const r=e.getBoundingClientRect(),s=e.matches('.ar')?14:0,d=g.getImageData(r.left-m.left+s,r.top-m.top+14,r.width-2*s,r.height-28).data,v=[];for(let n=0;n<d.length;n+=16)v.push(lum(d[n],d[n+1],d[n+2]));v.sort((a,b)=>a-b);return [(v[v.length*.1|0]+.05)/(D0+.05),(L0+.05)/(v[v.length*.9|0]+.05)]});
  const low=[0,1].map(n=>Math.min(...z.map(v=>v[n]))),one=low[0]>=low[1]?0:1,veil=low[one]<3;
