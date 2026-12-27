@@ -48,7 +48,7 @@ h1:focus,h2:focus,main:focus{outline:0}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,6,5,.62),rgba(18,6,5,0) 48%),linear-gradient(180deg,rgba(18,6,5,.42),rgba(18,6,5,0) 24%)}
 .hx{position:absolute;z-index:1;left:var(--gut);right:var(--gut);top:calc(var(--hd) + 5vh);bottom:clamp(32px,7vh,72px);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:28px}
 .hero h1{font-size:clamp(42px,5.4vw,88px);line-height:1.12}
-.hero h1.vert{writing-mode:vertical-rl;font-size:clamp(38px,4.3vw,70px);line-height:1.62;letter-spacing:.16em}
+.hero h1.vert{writing-mode:vertical-rl;font-size:max(26px,min(clamp(38px,4.3vw,70px),calc((88svh - 180px)/8.3)));line-height:1.62;letter-spacing:.16em}
 .lnk{align-self:flex-end;min-height:56px;padding:8px 36px;border:1px solid rgba(255,255,255,.75);background:rgba(18,6,5,.18);color:#fff;font-size:16px;letter-spacing:.06em;transition:background .25s,color .25s}.lnk:hover{background:#fff;color:var(--ink)}
 /* statement */
 .say{padding:var(--sec) var(--gut);display:flex;flex-direction:column;align-items:center;gap:52px;text-align:center}
@@ -318,3 +318,21 @@ html:has(.menu-open){overflow:hidden}.menu-open:has(>.flow){padding-top:var(--hd
 @media (max-width:359px){.lines>li{gap:12px}.lines .th{flex-basis:68px!important;width:68px!important;height:68px!important}.lines .step{transform-origin:left}}
 .nw{white-space:nowrap}
 .card .sz{text-wrap:pretty}
+/* buy buttons keep their words on one line beside a narrow panel */
+@media (min-width:901px) and (max-width:1250px){.act .b1,.act .b2{padding:8px 10px;letter-spacing:0}}
+/* very wide screens: the opening photo fills the height instead of being cropped */
+@media (min-aspect-ratio:2/1) and (min-height:1100px){.hero,.oh{max-height:1500px}.oh .bg{object-position:72% 58%}}
+/* a phone held sideways: everything fits the short height */
+@media (max-height:500px) and (orientation:landscape){
+.hero{min-height:300px}.hero .bg{object-position:60% 88%}
+.hx{top:calc(var(--hd) + 6px);bottom:18px}.hero h1{font-size:34px}.hero h1.vert{writing-mode:horizontal-tb;font-size:clamp(28px,9svh,36px);line-height:1.34;letter-spacing:.08em}.vert .ln{animation-name:ln}
+.hx .lnk{position:absolute;right:0;bottom:0;width:auto;min-height:48px}
+.oh{min-height:300px}.oh .bg{object-position:72% 58%}.split>img{min-height:0}
+#cartd[open]{display:block;overflow:auto}#cartd .dh{position:sticky;top:0;z-index:2;background:var(--paper)}#cartd .lines{overflow:visible}}
+@media (max-height:500px) and (max-width:900px) and (orientation:landscape){
+.pick,.split,.pdp{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.oh{flex-direction:row;align-items:stretch}.oh .tx{flex:1 1 0;order:0}.oh .bg{flex:1 1 0;width:50%;min-width:0;aspect-ratio:auto;height:calc(100svh - var(--hd))}
+.how img,.gkt img,.ng2 .rm{aspect-ratio:2/1}
+.hd.open nav{padding:10px var(--gut);font-size:23px}.hd.open nav>a{min-height:46px}.hd.open nav .only-m{min-height:40px}
+#quickd[open]{display:flex;overflow:hidden}.qg{width:50%;flex-basis:50%}.qg .main{height:92dvh}.qi{padding:44px 24px 20px}#quickd>.shut{position:absolute;right:0;top:0;width:48px;height:48px;margin:0;padding:0;justify-content:center}}
+@media (max-width:900px) and (orientation:portrait){.hero h1.vert{font-size:max(26px,min(clamp(38px,4.3vw,70px),calc((88svh - 180px)/9.8)))}}
