@@ -92,7 +92,7 @@ const PAGES={
   <div class="act"><div class="qt"><span>${x.qty}</span>${step(S.qty,'qty',x.qty)}</div><button type="button" class="b1" data-on="addq:${p.id}">${x.add}</button><button type="button" class="b2" data-on="buy:${p.id}">${x.buy}</button></div>
   <p class="del">${x.ship}<br>${o('fin')} <a href="${link('policy','returns')}">${x.retl}</a></p>
   <div class="acc">${acc(isO?x.op.inT:x.acc.in,`<p>${x.inn[p.k]}</p>${isO?`<p><button type="button" class="tl" data-on="ocert">${x.op.cert}</button></p>`:''}`,1)+acc(x.acc.how,`<p>${o('how')}</p>`)+(isG?acc(x.gp.mindT,`<p>${x.gp.mind}</p>`):'')+acc(x.acc.keep,`<p>${o('keep')}</p>`)+(isO?'':acc(x.acc.trad,`<p>${o('trad')}</p><p class="fine">${x.disc}</p>`))}${acc(x.acc.ship,`<p>${x.shipacc}</p><p>${o('fin')}</p><p><a href="${link('policy','shipping')}">${x.shipl}</a> <a href="${link('policy','returns')}">${x.retl}</a></p>`)}</div>
-  ${p.sku?`<p class="sku">${x.sku} ${p.sku}</p>`:''}${pair?'':`<p class="fine tm">${x.tm}</p>`}</section></div>
+  ${p.sku?`<p class="sku">${x.sku} ${p.sku}</p>`:''}</section></div>
   ${isO?opress():isG?five():`<section class="ings pd"><h2>${x.every}</h2><ul class="tiles rail ${p.k}"${tab()}>${x.hm.ing.map((g,i)=>p.k==='a'&&i===3?'':tile(g,i)).join('')}</ul>${pg}</section>`}
   <div class="bb"><div><span>${x.size(p)}</span><b>${money(p.price)}</b></div><button type="button" class="b1" data-on="addq:${p.id}">${x.add}</button></div>
   <section class="wrap rel"><h2>${x.also}</h2><ul class="grid rail"${tab()}>${rel.map(p=>card(p)).join('')}</ul>${pg}</section></main>`},
@@ -174,14 +174,18 @@ function tone(i,els,cut){
  const cs=getComputedStyle(i),px=parseFloat(cs.paddingLeft),py=parseFloat(cs.paddingTop),w=m.width-2*px,h=m.height-2*py,k=Math[cs.objectFit==='contain'?'min':'max'](w/i.naturalWidth,h/i.naturalHeight),[ox,oy]=cs.objectPosition.split(' ').map(v=>parseFloat(v)/100),iw=i.naturalWidth*k,ih=i.naturalHeight*k;
  const c=document.createElement('canvas');c.width=m.width;c.height=m.height;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle=getComputedStyle(i.parentNode).backgroundColor;g.fillRect(0,0,m.width,m.height);g.drawImage(i,px+(w-iw)*ox,py+(isNaN(oy)?i.closest('.jo')?(w-ih)/2-Math.max(0,.95*w-h):i.closest('.jj')?(w-ih)/2-Math.min(.16*w,1.03*w-h):i.closest('.jb')?h-ih+Math.max(0,.98*w-h):Math.max(h-ih,(h-ih)/2-.0775*w-(i.closest('#quickd')&&phone()&&innerHeight>500?(w-h)/2:0)):(h-ih)*oy),iw,ih);
  const D0=lum(23,17,15),L0=lum(237,238,233);
- return els.map(e=>{const r=e.getBoundingClientRect(),s=e.matches('.ar')?14:0,d=g.getImageData(cut?0:r.left-m.left+s,r.top-m.top+cut0(cut),cut?m.width:r.width-2*s,Math.max(1,r.height-2*cut0(cut))).data,v=[];for(let n=0;n<d.length;n+=16)v.push(lum(d[n],d[n+1],d[n+2]));v.sort((a,b)=>a-b);return [(v[v.length*.1|0]+.05)/(D0+.05),(L0+.05)/(v[v.length*.9|0]+.05)]})}
+ return els.map(e=>{const r=e.getBoundingClientRect(),s=e.matches('.ar,.shut')?11:0,d=g.getImageData(cut?0:r.left-m.left+s,r.top-m.top+cut0(cut),cut?m.width:r.width-2*s,Math.max(1,r.height-2*cut0(cut))).data,v=[];for(let n=0;n<d.length;n+=16)v.push(lum(d[n],d[n+1],d[n+2]));v.sort((a,b)=>a-b);return [(v[v.length*.1|0]+.05)/(D0+.05),(L0+.05)/(v[v.length*.9|0]+.05)]})}
 const cut0=c=>c?0:14;
+/* black or white marks, and how strongly the photo's edge must be shaded (or lifted) for all of them to stand out clearly */
+function shade(z){const D0=lum(23,17,15)+.05,L0=lum(237,238,233)+.05,grey=l=>255*((l=Math.max(0,l))<=.0031308?l*12.92:1.055*l**(1/2.4)-.055),
+  lo=grey(Math.min(...z.map(v=>v[0]))*D0-.05),hi=grey(L0/Math.max(.01,Math.min(...z.map(v=>v[1])))-.05),need=(g,to,ok)=>{let a=0;while(a<.8){const m=g+(to-g)*a;if(ok(lum(m,m,m)+.05))break;a+=.05}return +a.toFixed(2)},
+  dk=need(lo,236,l=>l/D0>=5.5),lt=need(hi,18,l=>1.05/l>=5.5);
+ return dk<=.2&&dk<=lt?['dk',dk]:['lt',lt]}
 function ink(){const q=D('quickd').querySelector('.qg'),i=q&&q.querySelector('.main img:not(.old,.old *)');if(!i)return;
  if(!i.complete||!i.naturalWidth){i.addEventListener('load',ink,{once:true});return}
  const d=D('quickd'),els=[...q.querySelectorAll('.nv .ar,.nv .dots')],over=phone()&&innerHeight>500,z=tones(i,over?[...els,d.querySelector('.shut')]:els);if(!z)return;
- if(over){const v=z.pop();d.dataset.x=v[0]>=v[1]&&v[0]>=3?'dk':'lt';d.dataset.xveil=+(Math.max(...v)<3)}else{delete d.dataset.x;delete d.dataset.xveil}
- const low=[0,1].map(n=>Math.min(...z.map(v=>v[n]))),one=low[0]>=low[1]?0:1,veil=low[one]<3;
- d.dataset.veil=+veil;d.dataset.ink=veil||one?'lt':'dk';if(d.classList.contains('now')){d.offsetWidth;getComputedStyle(els[0]).color;requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.remove('now')))}}
+ if(over){const [k,v]=shade([z.pop()]);d.dataset.x=k;d.style.setProperty('--vx',v)}else{delete d.dataset.x;d.style.setProperty('--vx',0)}
+ const [k,v]=shade(z);d.dataset.ink=k;d.style.setProperty('--vn',v);if(d.classList.contains('now')){d.offsetWidth;getComputedStyle(els[0]).color;requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.remove('now')))}}
 /* phone rails and the product gallery */
 function rails(){if(!phone())return;
  for(const e of app.querySelectorAll('.rail')){const l=e.nextElementSibling.firstElementChild,w=e.scrollWidth;if(!w)continue;l.style.width=e.clientWidth/w*100+'%';l.style.transform=`translateX(${e.scrollLeft/e.clientWidth*100}%)`}
