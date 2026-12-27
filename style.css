@@ -400,7 +400,7 @@ html:has(.menu-open){overflow:hidden}.menu-open:has(>.flow){padding-top:var(--hd
 .qg{width:100%;flex:0 1000 min(100vw,54dvh);min-height:200px}.qg .main{height:100%}
 .qi{flex:0 1 auto;min-height:0;padding:20px var(--gut) calc(8px + env(safe-area-inset-bottom));gap:8px;line-height:1.65}.qi .qt{margin-top:4px}
 #quickd>.shut{position:absolute;top:4px;right:4px;width:48px;height:48px;margin:0;padding:0;justify-content:center;background:none;color:var(--deep);transition:color .45s}#quickd[data-x=lt]>.shut{color:var(--bone)}#quickd.now>.shut{transition:none}
-#quickd>.shut svg{stroke-width:1.7}.qg::before{content:"";position:absolute;inset:0 0 auto;z-index:1;height:120px;pointer-events:none;opacity:0;transition:opacity .45s;background:linear-gradient(to bottom,rgba(23,17,15,.5),rgba(23,17,15,.2) 50%,rgba(23,17,15,0))}[data-xveil="1"] .qg::before{opacity:1}
+#quickd .shot{container-type:size}#quickd .shot:not(.cut,.fit,.doc)>img{object-position:50% 100%}#quickd .shot>.ful.mid{object-position:50% max(100%,50% - 57.75cqw + 50cqh)}#quickd .shot.jo>img{object-position:50% calc(50% + 50cqw - 50cqh - max(0px,95cqw - 100cqh))}#quickd .shot.jj>img{object-position:50% calc(50% + 50cqw - 50cqh - min(16cqw,103cqw - 100cqh))}#quickd .shot.jb>img{object-position:50% calc(100% + max(0px,98cqw - 100cqh))}#quickd>.shut svg{stroke-width:1.7}.qg::before{content:"";position:absolute;inset:0 0 auto;z-index:1;height:120px;pointer-events:none;opacity:0;transition:opacity .45s;background:linear-gradient(to bottom,rgba(23,17,15,.5),rgba(23,17,15,.2) 50%,rgba(23,17,15,0))}[data-xveil="1"] .qg::before{opacity:1}
 #quickd:not([open]){transform:translateY(40px)}@starting-style{#quickd[open]{transform:translateY(40px)}}
 }
 @media (min-width:600px) and (max-width:900px) and (min-height:501px){#quickd{width:560px;margin:auto}.qg{flex-basis:min(560px,54dvh)}}
@@ -408,9 +408,9 @@ html:has(.menu-open){overflow:hidden}.menu-open:has(>.flow){padding-top:var(--hd
 @media (max-width:900px){.qi h2{font-size:clamp(23px,7.4vw,30px)}:is(#certd,#ocertd)>.shut{right:0}#certd{width:min(100vw,calc((100dvh - 112px)*2.247))}#ocertd{width:100vw}}
 @media (max-width:480px){.lines>li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;gap:2px 16px}.lines .li{display:contents}.lines>li>.th{grid-row:1/4}.lines .ln{grid-column:2/4}.lines .ls{grid-column:2;grid-row:2}.lines>li>b{grid-column:3;grid-row:2;align-self:baseline}.lines .lr{grid-column:2/4;grid-row:3}.lines .upl{display:block}.ln a{font-size:clamp(17px,5.2vw,20px)}.mini li{font-size:15px;gap:12px}}
 @media (max-width:350px){.mini .th{flex-basis:52px;width:52px;height:52px}.mini b{font-size:17px}}
-@media (max-width:900px) and (max-height:700px){.qi .sku,.qi .price+p,.qi .sku+p{display:none}
+@media (max-width:900px) and (max-height:840px){.qi .sku,.qi .price+p,.qi .sku+p{display:none}
 .qi{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:8px 16px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}.qi>*{grid-column:1/-1}.qi>h2+p{grid-column:1;grid-row:2}.qi>.tl{grid-column:2;grid-row:2;align-self:center;margin:-10px 0}
-.qg .shot>img,.qg .shot>.ful.mid{object-position:50% 100%}#quickd{max-height:calc(100dvh - 12px)}}
+#quickd{max-height:calc(100dvh - 12px)}}
 @media (max-width:900px) and (min-height:501px) and (max-height:600px){.qi{grid-template-columns:auto minmax(0,1fr)}.qi>.tl{justify-self:end}.qg{flex-basis:min(100vw,62dvh)}.qi>.qt{grid-column:1;grid-row:4;margin:6px 0 0}.qi>.b1{grid-column:2;grid-row:4;margin:6px 0 0;min-height:48px;padding:8px}.qi .qt>span:first-child{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
 @media (max-width:900px) and (max-height:500px) and (orientation:landscape){#quickd{max-height:92dvh}.qi{padding:20px 24px 12px}.qi h2{font-size:25px;padding-right:32px}}
 /* phone menu: only the page you are on is underlined, and the line never draws itself */

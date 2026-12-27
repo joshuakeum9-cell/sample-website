@@ -11,7 +11,7 @@ for(const [id,k,n,price,sku] of [['a10','a',10,500,'YGCM10'],['a30','a',30,1400,
 /* photo, alt key, how it sits in its frame */
 const GAL={a:[['stage','box'],['bowl.webp','bare'],['caps.webp','caps'],['basket.webp','basket','wide']],
  b:[['stage','box'],['caps.webp','caps'],['cordy.webp','cordy','cut'],['basket.webp','basket','wide'],['certB.webp','cert','fit doc']],
- g500:[['g500.webp','g500'],['g_open.webp','gopen'],['g_lid.webp','glid'],['i_gking.webp','gking','wide']],g1200:[['g1200.webp','g1200'],['g_jar.webp','gjar'],['g_wrap.webp','gwrap'],['gk.webp','gk','wide']],
+ g500:[['g500.webp','g500','jb'],['g_open.webp','gopen','jo'],['g_lid.webp','glid'],['i_gking.webp','gking','wide']],g1200:[['g1200.webp','g1200'],['g_jar.webp','gjar','jj'],['g_wrap.webp','gwrap'],['gk.webp','gk','wide']],
  o1:[['o1.webp','o1'],['i_branch.webp','obranch'],['i_press.webp','opress'],['i_bread.webp','obread','wide']],o2:[['o2.webp','o2'],['obox.webp','obox'],['i_branch.webp','obranch'],['i_bread.webp','obread','wide']]};
 const gal=p=>GAL[p.id]||GAL[p.k];
 const PEEK={a10:'peek_a.webp',a30:'i_musk.webp',a50:'i_antler.webp',b10:'i_cordy.webp',b30:'i_ginseng.webp',b50:'peek_basket.webp',g500:'pg_open.webp',g1200:'pg_jar.webp',o1:'i_branch.webp',o2:'i_bread.webp'};
@@ -168,7 +168,7 @@ const lum=(r,g,b)=>{const f=v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4;re
 function tones(i,els,cut){
  const m=i.getBoundingClientRect();if(!m.width)return null;
  const cs=getComputedStyle(i),px=parseFloat(cs.paddingLeft),py=parseFloat(cs.paddingTop),w=m.width-2*px,h=m.height-2*py,k=Math[cs.objectFit==='contain'?'min':'max'](w/i.naturalWidth,h/i.naturalHeight),[ox,oy]=cs.objectPosition.split(' ').map(v=>parseFloat(v)/100),iw=i.naturalWidth*k,ih=i.naturalHeight*k;
- const c=document.createElement('canvas');c.width=m.width;c.height=m.height;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle=getComputedStyle(i.parentNode).backgroundColor;g.fillRect(0,0,m.width,m.height);g.drawImage(i,px+(w-iw)*ox,py+(isNaN(oy)?Math.max(h-ih,(h-ih)/2-.0775*w):(h-ih)*oy),iw,ih);
+ const c=document.createElement('canvas');c.width=m.width;c.height=m.height;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle=getComputedStyle(i.parentNode).backgroundColor;g.fillRect(0,0,m.width,m.height);g.drawImage(i,px+(w-iw)*ox,py+(isNaN(oy)?i.closest('.jo')?(w-ih)/2-Math.max(0,.95*w-h):i.closest('.jj')?(w-ih)/2-Math.min(.16*w,1.03*w-h):i.closest('.jb')?h-ih+Math.max(0,.98*w-h):Math.max(h-ih,(h-ih)/2-.0775*w-(i.closest('#quickd')&&phone()&&innerHeight>500?(w-h)/2:0)):(h-ih)*oy),iw,ih);
  const D0=lum(23,17,15),L0=lum(237,238,233);
  return els.map(e=>{const r=e.getBoundingClientRect(),s=e.matches('.ar')?14:0,d=g.getImageData(cut?0:r.left-m.left+s,r.top-m.top+cut0(cut),cut?m.width:r.width-2*s,Math.max(1,r.height-2*cut0(cut))).data,v=[];for(let n=0;n<d.length;n+=16)v.push(lum(d[n],d[n+1],d[n+2]));v.sort((a,b)=>a-b);return [(v[v.length*.1|0]+.05)/(D0+.05),(L0+.05)/(v[v.length*.9|0]+.05)]})}
 const cut0=c=>c?0:14;
