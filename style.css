@@ -135,7 +135,7 @@ form.ask{display:block;max-width:560px;width:100%;justify-self:end}.ask .fld:fir
 /* photos in galleries */
 .shot{display:block;position:relative;width:100%;height:100%;overflow:hidden;background:var(--paper2)}
 .shot>img{display:block;width:100%;height:100%;object-fit:cover}
-.shot.low>img{object-position:50% 100%}
+.shot.low>img{object-position:50% 100%}.shot.grove>img{object-position:82% 50%}
 .shot.fit{background:#fff}.shot.fit>img{object-fit:contain;padding:6%}.shot.doc{background:#fff}.shot.doc>img{padding:7% 9%}
 .stage .ful.mid{object-position:50% max(100%,50% - 7.75cqw)}.shot.stg{container-type:inline-size}.card .ful.mid{object-position:50% 60%}.shot>.ful.mid{width:100%;height:100%;object-position:50% max(100%,50% - 7.75cqw)}
 

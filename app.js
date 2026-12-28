@@ -13,9 +13,9 @@ for(const [id,k,n,price,sku] of [['a10','a',10,500,'YGCM10'],['a30','a',30,1400,
 /* photo, alt key, how it sits in its frame */
 const GAL={a:[['stage','box'],['bowl.webp','bare'],['caps.webp','caps'],['basket.webp','basket','wide']],
  b:[['stage','box'],['caps.webp','caps'],['i_cordy.webp','cordy','low'],['basket.webp','basket','wide'],['certB.webp','cert','fit doc']],
- g500:[['g500.webp','g500','jt'],['g_open.webp','gopen'],['g_lid.webp','glid'],['i_gking.webp','gking','wide']],
+ g500:[['g500.webp','g500','jt'],['g_open.webp','gopen'],['g_lid.webp','glid'],['gkb.webp','gkb','wide']],
  g1200:[['g1200.webp','g1200','jt'],['g_set.webp','gset'],['g_lidr.webp','glidr'],['gk.webp','gk','wide']],
- o1:[['o1.webp','o1'],['i_branch.webp','obranch'],['i_press.webp','opress'],['i_bread.webp','obread','wide']],o2:[['o2.webp','o2'],['obox.webp','obox'],['i_branch.webp','obranch'],['i_bread.webp','obread','wide']]};
+ o1:[['o1.webp','o1'],['i_branch.webp','obranch'],['i_sapling.webp','ogrove','grove'],['i_bread.webp','obread','wide']],o2:[['o2.webp','o2'],['obox.webp','obox'],['i_branch.webp','obranch'],['i_bread.webp','obread','wide']]};
 const gal=p=>GAL[p.id]||GAL[p.k];
 const PEEK={a10:'peek_a.webp',a30:'i_musk.webp',a50:'i_antler.webp',b10:'i_cordy.webp',b30:'i_ginseng.webp',b50:'peek_basket.webp',g500:'peek_gking.webp',g1200:'peek_honey.webp',o1:'i_branch.webp',o2:'i_bread.webp'};
 const HOMEOF={a:'gongjindan',b:'gongjindan',g:'gyeongokgo',o:'olive'};
@@ -40,7 +40,7 @@ const TH={o1:'o1_t.webp',o2:'o2_t.webp'};
 const thumb=p=>`<span class="th full"><img src="${IMG[TH[p.id]||'th_'+p.id+'.webp']}" alt=""></span>`;
 /* on phones these rows swipe sideways, with a thin line that shows how far along you are */
 const pg='<div class="pline" aria-hidden="true"><i></i></div>',phone=()=>matchMedia('(max-width:900px)').matches,tab=()=>phone()?' tabindex="0"':'';
-const tile=(g,i)=>`<li><img src="${IMG['i_'+ING[i]+'.webp']}" alt="${esc(g[4])}" loading="lazy"><p><span class="hj" lang="zh-Hant">${g[0]}</span><span class="nm">${g[1]}</span></p></li>`;
+const tile=(g,i)=>`<li><img src="${IMG[ING[i]==='cordy'?'i_cordyc.webp':'i_'+ING[i]+'.webp']}" alt="${esc(g[4])}" loading="lazy"><p><span class="hj" lang="zh-Hant">${g[0]}</span><span class="nm">${g[1]}</span></p></li>`;
 /* headline lines, one after another */
 const rise=l=>l.map((s,i)=>`<span class="ln" style="--i:${i}">${s}</span>`).join(' ');
 /* shared parts */
