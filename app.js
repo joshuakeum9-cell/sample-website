@@ -9,7 +9,7 @@ daylight();dusk.addEventListener('change',()=>{daylight();draw()});addEventListe
 const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const P={};
-for(const [id,k,n,price,sku] of [['a10','a',10,500,'YGCM10'],['a30','a',30,1400,'YGCM30'],['a50','a',50,2160,'YGCM50'],['b10','b',10,600,'YG00310'],['b30','b',30,1650,'YG003303'],['b50','b',50,2500,'YG00350'],['g500','g',500,800,''],['g1200','g',1200,1200,''],['o1','o',1,50,''],['o2','o',2,95,'']])P[id]={id,k,n,price,sku};
+for(const [id,k,n,price,sku] of [['a10','a',10,500,'YGCM10'],['a30','a',30,1400,'YGCM30'],['a50','a',50,2160,'YGCM50'],['b10','b',10,600,'YG00310'],['b30','b',30,1650,'YG003303'],['b50','b',50,2500,'YG00350'],['g500','g',500,800,'YKOK500'],['g1200','g',1200,1200,'YKOG1200'],['o1','o',1,50,'YOO250'],['o2','o',2,95,'YOO500']])P[id]={id,k,n,price,sku};
 /* photo, alt key, how it sits in its frame */
 const GAL={a:[['stage','box'],['bowl.webp','bare'],['caps.webp','caps'],['basket.webp','basket','wide']],
  b:[['stage','box'],['caps.webp','caps'],['cordy.webp','cordy','cut'],['basket.webp','basket','wide'],['certB.webp','cert','fit doc']],
@@ -311,7 +311,7 @@ function read(){
  let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch{}const old={en:'/en',ko:'/ko','en-product':'/en/product/a30','ko-product':'/ko/product/a30'};h=has(old,h)?old[h]:h||'/ko';
  if(!ENGLISH&&/^\/en(\/|$)/.test(h)){location.replace('#'+h.replace('/en','/ko'));return}
  let [,lang,page='home',arg='']=h.split('/');if(!has(T,lang))lang='ko';if(!has(PAGES,page))page='home';
- if(page==='product'){if(!has(P,arg))arg='a30'}else if(page==='policy'){if(!has(T.en.pol,arg))arg='shipping'}else arg='';
+ if(page==='product'){if(!has(P,arg))arg='a30'}else if(page==='policy'){if(!has(T.en.legal,arg))arg='shipping'}else arg='';
  const key=page+arg,same=key===prev,y=scrollY,back=!linked&&(started||again)?spot[location.hash]||0:0;linked=false;here=location.hash;S.stuck=page==='home'&&(same?y:back)>innerHeight*.82;if(!same)S.qty=1
  Object.assign(S,{lang,page,arg,menu:false,drop:false});prev=key;draw(true);document.title=title();
  scrollTo(0,same?y:back);if(!same)motion(!started);if(started&&!same){const h=app.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}started=true}
