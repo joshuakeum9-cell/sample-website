@@ -12,7 +12,7 @@ const P={};
 for(const [id,k,n,price,sku] of [['a10','a',10,500,'YGCM10'],['a30','a',30,1400,'YGCM30'],['a50','a',50,2160,'YGCM50'],['b10','b',10,600,'YG00310'],['b30','b',30,1650,'YG003303'],['b50','b',50,2500,'YG00350'],['g500','g',500,800,'YKOK500'],['g1200','g',1200,1200,'YKOG1200'],['o1','o',1,50,'YOO250'],['o2','o',2,95,'YOO500']])P[id]={id,k,n,price,sku};
 /* photo, alt key, how it sits in its frame */
 const GAL={a:[['stage','box'],['bowl.webp','bare'],['caps.webp','caps'],['basket.webp','basket','wide']],
- b:[['stage','box'],['caps.webp','caps'],['cordy.webp','cordy','cut'],['basket.webp','basket','wide'],['certB.webp','cert','fit doc']],
+ b:[['stage','box'],['caps.webp','caps'],['i_cordy.webp','cordy','low'],['basket.webp','basket','wide'],['certB.webp','cert','fit doc']],
  g500:[['g500.webp','g500','jb'],['g_open.webp','gopen','jo'],['g_lid.webp','glid'],['i_gking.webp','gking','wide']],g1200:[['g1200.webp','g1200'],['g_jar.webp','gjar','jj'],['g_wrap.webp','gwrap'],['gk.webp','gk','wide']],
  o1:[['o1.webp','o1'],['i_branch.webp','obranch'],['i_press.webp','opress'],['i_bread.webp','obread','wide']],o2:[['o2.webp','o2'],['obox.webp','obox'],['i_branch.webp','obranch'],['i_bread.webp','obread','wide']]};
 const gal=p=>GAL[p.id]||GAL[p.k];
