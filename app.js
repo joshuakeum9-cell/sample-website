@@ -231,12 +231,15 @@ const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* motion: below the first screen, each photo uncovers and each text rises once, as it comes into view */
 let seen=null;
 const PHOTO='.ings .lay,.feat img,.tiles:not(.rail) img,.hist>img,.how>img,.ng1>img,.ng2 .rm,.gkt>img,.split>img,.duo img,.ofarm>img,.opress>img,.ovis>img,.makes img',TEXT='.say>*,.panel,.ings>h2,.feat .tx,.hist .in,.how .tx,.ng1 .tx,.gkt .tx,.proc h2,.steps li,.hcols li,.tiles:not(.rail) p,.ofarm .tx,.opress .tx,.ovis .in,.why,.makes h2,.rel h2,.grid:not(.rail) .card,.pline,.call .in';
+/* the big photos start slightly closer and ease back to full view; the clip keeps the photo inside its own frame meanwhile */
+const BIG='.hist>img,.how>img,.ng2 .rm,.opress>img,.ovis>img',back=(z,o)=>[0,.25,.5,.75,1].map(t=>{const s=1+z*(1-t);return{offset:t,transform:`scale(${s})`,clipPath:`inset(${50*(1-1/s)}%)`,...(o?{opacity:Math.min(1,t*2)}:{})}});
 function motion(first){
  if(seen)seen.disconnect();if(calm()||!('IntersectionObserver' in window))return;
- const m=D('main'),hold=new Map(),ease='cubic-bezier(.2,.65,.2,1)';if(!first)m.animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease-out'});
+ const m=D('main'),hold=new Map(),ease='cubic-bezier(.2,.65,.2,1)';const top=m.querySelector('.split img'),big=m.querySelector('.pdp')?[]:[...m.querySelectorAll(BIG)];if(top&&top.getBoundingClientRect().bottom>0){const a=top.animate(back(.07),{duration:2800,easing:'cubic-bezier(.2,.6,.2,1)',fill:'both'});a.onfinish=()=>a.cancel();if(!top.complete){a.pause();top.addEventListener('load',()=>a.play(),{once:true})}}
+ if(!first)m.animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease-out'});
  for(const [q,photo] of[[PHOTO,1],[TEXT,0]])for(const e of m.querySelectorAll(q)){const b=e.getBoundingClientRect();if(b.top<innerHeight*.96||!b.width)continue;
   const n=photo?0:Math.min(3,[...e.parentNode.children].filter(c=>c.matches(q)&&Math.abs(c.getBoundingClientRect().top-b.top)<8).indexOf(e));
-  const a=e.animate(photo?[{opacity:0,clipPath:'inset(9% 0 0 0)'},{opacity:1,clipPath:'inset(0 0 0 0)'}]:[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:photo?1100:900,delay:Math.max(0,n)*90,easing:ease,fill:'both'});a.pause();a.onfinish=()=>a.cancel();hold.set(e,a)}
+  const far=big.includes(e),a=e.animate(far?back(.06,1):photo?[{opacity:0,clipPath:'inset(9% 0 0 0)'},{opacity:1,clipPath:'inset(0 0 0 0)'}]:[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:far?2600:photo?1100:900,delay:Math.max(0,n)*90,easing:ease,fill:'both'});a.pause();a.onfinish=()=>a.cancel();hold.set(e,a)}
  seen=new IntersectionObserver(l=>{for(const i of l)if(i.isIntersecting||i.boundingClientRect.top<0){const a=hold.get(i.target);if(a){hold.delete(i.target);i.boundingClientRect.bottom<0?a.cancel():a.play()}seen.unobserve(i.target)}},{rootMargin:'0px 0px -7% 0px'});
  for(const e of hold.keys())seen.observe(e);
  onbeforeprint=()=>hold.forEach(a=>a.cancel())}

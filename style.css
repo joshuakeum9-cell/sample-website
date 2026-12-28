@@ -474,3 +474,5 @@ dialog::backdrop{background:rgba(0,0,0,.68)}dialog{box-shadow:0 0 0 1px var(--li
 @media (min-width:901px) and (min-aspect-ratio:1/1){.hero{max-height:none}.oh{max-height:none}main>.split:first-child,.ab main>.split:first-child,main.ab>.split:first-child{height:calc(100svh - var(--hd));min-height:560px}main>.split:first-child :is(img,picture){min-height:0;max-height:none;height:100%}}
 /* squarer windows: a wider photo, so the box and jar are not cut */
 @media (min-width:901px) and (min-aspect-ratio:1/1) and (max-aspect-ratio:17/10){main:not(.ab)>.split:first-child{grid-template-columns:minmax(0,43fr) minmax(0,57fr)}main:not(.ab)>.split:first-child img{object-position:51% 50%}}
+/* the opening zoom must never widen the page */
+:is(.split,.hist,.how,.ng2,.opress,.ovis){overflow:hidden;overflow:clip}
