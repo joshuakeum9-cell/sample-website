@@ -189,11 +189,13 @@ const near=i=>{const r=i.getBoundingClientRect();return r.bottom>0&&r.top<innerH
 let turn=0,busy=null;const got=new Map();
 /* the photos of the other sizes on the page, so choosing one shows it at once */
 const sizes=()=>{const k=new Set([...app.querySelectorAll('.stage .ful,.gal .ful')].map(i=>P[i.dataset.k]?.k));for(const p of Object.values(P))if(k.has(p.k))for(const i of make(boxImg(p,true)).querySelectorAll('img')){const f=i.getAttribute('src');if(f&&!got.has(f)){const n=new Image();got.set(f,n);n.src=f}}};
+/* the first photos of the pages in the menu, so the next page is ready when it opens */
+let tabs=null;const doors=()=>{if(tabs)return;tabs=document.createElement('div');for(const k of ['home','gongjindan','gyeongokgo','cordyceps','herb','olive'])if(k!==S.page){const i=make(PAGES[k]()).querySelector('main img:not([loading=lazy])');if(i)tabs.append(i.closest('picture')||i)}};
 function ahead(){const me=++turn,all=[...app.querySelectorAll('img')].filter(i=>wide(i)&&todo(i));
  if(typeof AVG==='object')for(const i of document.querySelectorAll('img'))if(todo(i)){const f=(i.getAttribute('src')||'').split('/').pop(),c=TONE[f.replace(/^n_/,'')]||AVG[f];if(c)i.style.backgroundColor=c}
  if(busy)busy.disconnect();if('IntersectionObserver' in window){busy=new IntersectionObserver(l=>{for(const e of l)if(e.isIntersecting){busy.unobserve(e.target);e.target.querySelectorAll('img').forEach(i=>{if(wide(i))i.loading='eager'})}},{rootMargin:'500px 0px'});app.querySelectorAll('.rail,.gal ul').forEach(e=>busy.observe(e))}
  if(thrifty())return;const line=all.filter(i=>i.loading==='lazy'&&!i.matches('.peek')),done=i=>new Promise(r=>{if(!todo(i))return r();for(const k of ['load','error'])i.addEventListener(k,r,{once:true})}),
-  next=()=>{if(me!==turn)return;const i=line.find(i=>!i.busy&&i.isConnected&&todo(i));if(!i)return sizes();i.busy=true;i.loading='eager';done(i).then(next)};
+  next=()=>{if(me!==turn)return;const i=line.find(i=>!i.busy&&i.isConnected&&todo(i));if(!i){sizes();doors();return}i.busy=true;i.loading='eager';done(i).then(next)};
  Promise.race([Promise.all(all.filter(near).map(done)),new Promise(r=>setTimeout(r,5000))]).then(()=>{next();next();next()})}
 document.addEventListener('error',e=>{const i=e.target;if(i.nodeName!=='IMG')return;const n=tries.get(i)||0;if(n<5){tries.set(i,n+1);setTimeout(refetch,[400,1500,4000,9000,20000][n],i)}},true);
 document.addEventListener('load',e=>{const i=e.target;if(i.nodeName==='IMG'){tries.delete(i);i.style.backgroundColor=''}},true);
@@ -259,7 +261,6 @@ const BIG='.hist>img,.how>img,.ng2 .rm,.opress>img,.ovis>img',back=(z,o)=>[0,.25
 function motion(first){
  if(seen)seen.disconnect();if(calm()||!('IntersectionObserver' in window))return;
  const m=D('main'),hold=new Map(),ease='cubic-bezier(.2,.65,.2,1)';const top=m.querySelector('.split img'),big=m.querySelector('.pdp')?[]:[...m.querySelectorAll(BIG)];if(top&&top.getBoundingClientRect().bottom>0){const a=top.animate(back(.07),{duration:2800,easing:'cubic-bezier(.2,.6,.2,1)',fill:'both'});a.onfinish=()=>a.cancel();if(!top.complete){a.pause();top.addEventListener('load',()=>a.play(),{once:true})}}
- if(!first)m.animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease-out'});
  for(const [q,photo] of[[PHOTO,1],[TEXT,0]])for(const e of m.querySelectorAll(q)){const b=e.getBoundingClientRect();if(b.top<innerHeight*.96||!b.width)continue;
   const n=photo?0:Math.min(3,[...e.parentNode.children].filter(c=>c.matches(q)&&Math.abs(c.getBoundingClientRect().top-b.top)<8).indexOf(e));
   const far=big.includes(e),a=e.animate(far?back(.06,1):photo?[{opacity:0,clipPath:'inset(9% 0 0 0)'},{opacity:1,clipPath:'inset(0 0 0 0)'}]:[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:far?2600:photo?1100:900,delay:Math.max(0,n)*90,easing:ease,fill:'both'});a.pause();a.onfinish=()=>a.cancel();hold.set(e,a)}
@@ -341,7 +342,11 @@ function read(){
  const key=page+arg,same=key===prev,y=scrollY,back=!linked&&(started||again)?spot[location.hash]||0:0;linked=false;here=location.hash;S.stuck=page==='home'&&(same?y:back)>innerHeight*.82;if(!same)S.qty=1
  Object.assign(S,{lang,page,arg,menu:false,drop:false});prev=key;draw(true);document.title=title();
  scrollTo(0,same?y:back);if(!same)motion(!started);if(started&&!same){const h=app.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}started=true}
-addEventListener('hashchange',()=>{closeAll();read()});read();
+/* one page melts straight into the next, with no blank moment in between; the old page stays until the new page's first photos are in, for a third of a second at most */
+let swiping=false;addEventListener('popstate',e=>{swiping=!!e.hasUAVisualTransition});
+function turnTo(){const plain=swiping||calm()||!document.startViewTransition||document.querySelector('.bye');swiping=false;if(plain)return read();
+ document.startViewTransition(()=>{read();const top=[...app.querySelectorAll('img')].filter(i=>wide(i)&&near(i));return Promise.race([Promise.all(top.map(i=>{i.decoding='sync';return i.decode().catch(()=>{})})),new Promise(r=>setTimeout(r,330))])}).ready.catch(()=>{})}
+addEventListener('hashchange',()=>{closeAll();turnTo()});read();
 /* iPhone Safari shows :active styles only when the page listens for touches */
 document.addEventListener('touchstart',()=>{},{passive:true});
 /* the site's own lettering covers every word on it; the full set is fetched only when someone starts typing */
