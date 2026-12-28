@@ -13,10 +13,11 @@ for(const [id,k,n,price,sku] of [['a10','a',10,500,'YGCM10'],['a30','a',30,1400,
 /* photo, alt key, how it sits in its frame */
 const GAL={a:[['stage','box'],['bowl.webp','bare'],['caps.webp','caps'],['basket.webp','basket','wide']],
  b:[['stage','box'],['caps.webp','caps'],['i_cordy.webp','cordy','low'],['basket.webp','basket','wide'],['certB.webp','cert','fit doc']],
- g500:[['g500.webp','g500','jb'],['g_open.webp','gopen','jo'],['g_lid.webp','glid'],['i_gking.webp','gking','wide']],g1200:[['g1200.webp','g1200'],['g_jar.webp','gjar','jj'],['g_wrap.webp','gwrap'],['gk.webp','gk','wide']],
+ g500:[['g500.webp','g500','jt'],['g_open.webp','gopen'],['g_lid.webp','glid'],['i_gking.webp','gking','wide']],
+ g1200:[['g1200.webp','g1200','jt'],['g_set.webp','gset'],['g_lidr.webp','glidr'],['gk.webp','gk','wide']],
  o1:[['o1.webp','o1'],['i_branch.webp','obranch'],['i_press.webp','opress'],['i_bread.webp','obread','wide']],o2:[['o2.webp','o2'],['obox.webp','obox'],['i_branch.webp','obranch'],['i_bread.webp','obread','wide']]};
 const gal=p=>GAL[p.id]||GAL[p.k];
-const PEEK={a10:'peek_a.webp',a30:'i_musk.webp',a50:'i_antler.webp',b10:'i_cordy.webp',b30:'i_ginseng.webp',b50:'peek_basket.webp',g500:'pg_open.webp',g1200:'pg_jar.webp',o1:'i_branch.webp',o2:'i_bread.webp'};
+const PEEK={a10:'peek_a.webp',a30:'i_musk.webp',a50:'i_antler.webp',b10:'i_cordy.webp',b30:'i_ginseng.webp',b50:'peek_basket.webp',g500:'peek_gking.webp',g1200:'peek_honey.webp',o1:'i_branch.webp',o2:'i_bread.webp'};
 const HOMEOF={a:'gongjindan',b:'gongjindan',g:'gyeongokgo',o:'olive'};
 const ING=['antler','ginseng','musk','cordy','cornus','angelica','agar','honey'];
 /* only real products, and only 1 to 99 of each, come back from the saved cart */
