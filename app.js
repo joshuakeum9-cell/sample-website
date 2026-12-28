@@ -98,7 +98,7 @@ const PAGES={
   ${isO?opress():isG?five():`<section class="ings pd"><h2>${x.every}</h2><ul class="tiles rail ${p.k}"${tab()}>${x.hm.ing.map((g,i)=>p.k==='a'&&i===3?'':tile(g,i)).join('')}</ul>${pg}</section>`}
   <div class="bb"><div><span>${x.size(p)}</span><b>${money(p.price)}</b></div><button type="button" class="b1" data-on="addq:${p.id}">${x.add}</button></div>
   <section class="wrap rel"><h2>${x.also}</h2><ul class="grid rail"${tab()}>${rel.map(p=>card(p)).join('')}</ul>${pg}</section></main>`},
- gongjindan(){const x=t(),h=x.hm;return `<main id="main"><section class="split gj"><div class="tx"><h1>${x.gj.h.join('<br>')}</h1><p>${x.gj.p}</p><button type="button" class="b1" data-on="toPick">${h.cta}</button></div><img src="${IMG['caps.webp']}" alt="${x.g.caps}"></section>
+ gongjindan(){const x=t(),h=x.hm;return `<main id="main"><section class="split gj"><div class="tx"><h1>${x.gj.h.join('<br>')}</h1><p>${x.gj.p}</p><button type="button" class="b1" data-on="toPick">${h.cta}</button></div>${wideTop('capsw.webp')}<img src="${IMG['caps.webp']}" alt="${x.g.caps}"></picture></section>
   ${jbuy()}
   <section class="ings"><h2>${h.ingH}</h2><div class="feats rail" role="group" aria-label="${x.more4}"${tab()}>${h.ing.slice(0,4).map((g,i)=>`<article class="feat f${i}"><figure><img src="${IMG['i_'+ING[i]+'.webp']}" alt="${esc(g[4])}" loading="lazy"><figcaption class="hj" lang="zh-Hant">${g[0]}</figcaption></figure><div class="tx"><h3>${g[2]}</h3><p>${g[3]}</p></div></article>`).join('')}</div>${pg}
   <ul class="tiles">${h.ing.slice(4).map((g,i)=>tile(g,i+4)).join('')}</ul></section>
@@ -106,7 +106,7 @@ const PAGES={
   <section class="how"><img src="${IMG['basket.webp']}" alt="${x.g.basket}" loading="lazy"><div class="tx"><h2>${h.howH}</h2><ol>${h.howP.map(s=>`<li>${s}</li>`).join('')}</ol></div></section>
   ${gold('bowl.webp','')}
   <section class="ng2"><img class="rm" src="${IMG['box50.webp']}" alt="${x.g.room}" loading="lazy"><button type="button" class="tl" data-on="cert">${h.ngL}</button></section>${call()}</main>`},
- gyeongokgo(){const x=t(),g=x.gk;return `<main id="main"><section class="split gj"><div class="tx"><h1>${g.h}</h1><p>${g.p}</p><button type="button" class="b1" data-on="toPick">${g.cta}</button></div><img src="${IMG['gk.webp']}" alt="${g.alt}"></section>
+ gyeongokgo(){const x=t(),g=x.gk;return `<main id="main"><section class="split gj gk"><div class="tx"><h1>${g.h}</h1><p>${g.p}</p><button type="button" class="b1" data-on="toPick">${g.cta}</button></div>${wideTop('gkw.webp')}<img src="${IMG['gk.webp']}" alt="${g.alt}"></picture></section>
   <section class="pick gkp" id="pick"><div class="stage" style="background:${TONE['g500.webp']}">${boxImg(P['g'+S.gs])}</div><div class="panel"><h2>${x.name.g}</h2>${gbuy()}<p class="del">${x.ship}<br>${x.gp.fin} <a href="${link('policy','returns')}">${x.retl}</a></p></div></section>
   ${five()}
   <section class="proc"><div class="wrap"><h2>${g.st}</h2><ol class="steps">${g.steps.map(([a,b])=>`<li><h3>${a}</h3><p>${b}</p></li>`).join('')}</ol></div></section>
@@ -227,6 +227,8 @@ let byKey=false;addEventListener('keydown',()=>byKey=true,true);addEventListener
 const closeAll=()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close());
 const put=(id,q)=>{S.cart[id]=Math.min(99,(S.cart[id]||0)+q);if(S.cart[id]<1)delete S.cart[id];store.set(S.cart)};
 const wrapi=(i,n)=>(i+n)%n;
+/* opening photo across the whole window on wide screens; the usual photo elsewhere */
+const wideTop=n=>`<picture><source media="(min-width:901px) and (min-aspect-ratio:13/10)" srcset="${IMG[n]}">`;
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* motion: below the first screen, each photo uncovers and each text rises once, as it comes into view */
 let seen=null;

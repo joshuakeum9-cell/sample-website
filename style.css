@@ -476,3 +476,13 @@ dialog::backdrop{background:rgba(0,0,0,.68)}dialog{box-shadow:0 0 0 1px var(--li
 @media (min-width:901px) and (min-aspect-ratio:1/1) and (max-aspect-ratio:17/10){main:not(.ab)>.split:first-child{grid-template-columns:minmax(0,43fr) minmax(0,57fr)}main:not(.ab)>.split:first-child img{object-position:51% 50%}}
 /* the opening zoom must never widen the page */
 :is(.split,.hist,.how,.ng2,.opress,.ovis){overflow:hidden;overflow:clip}
+/* 공진단 and 경옥고 on wide screens: one photo across the whole opening, words on its plain left side */
+@media (min-width:901px) and (min-aspect-ratio:13/10){main>.split.gj:first-child{display:block;position:relative}
+.split.gj>picture>img{position:absolute;inset:0;object-position:100% 62%!important;filter:none}.split.gj.gk>picture>img{object-position:100% 10%!important}
+.split.gj::after{content:"";position:absolute;inset:0 45% 0 0;pointer-events:none;background:linear-gradient(90deg,rgba(233,228,219,.5),rgba(233,228,219,.36) 45%,rgba(233,228,219,0))}
+.split.gj.gk::after{background:linear-gradient(90deg,rgba(24,12,8,.5),rgba(24,12,8,.36) 50%,rgba(24,12,8,0))}
+.split.gj .tx{position:absolute;z-index:1;left:var(--gut);top:0;bottom:0;width:min(28em,29vw);padding:0 0 4vh}.split.gj.gk .tx{--ink:#F4F1EA;--onink:#17110F;color:var(--ink)}}
+@media (min-width:901px) and (min-aspect-ratio:13/10) and (prefers-color-scheme:dark){.split.gj>picture>img{filter:brightness(.8)}.split.gj::after,.split.gj.gk::after{background:linear-gradient(90deg,rgba(17,12,9,.66),rgba(17,12,9,.46) 45%,rgba(17,12,9,0))}}
+.split source{display:none}
+@media (min-width:901px) and (min-aspect-ratio:13/10) and (max-aspect-ratio:3/2){.split.gj .tx{width:25vw}.split.gj .tx p{font-size:16px}}
+.omore li:last-child img{object-position:50% 8%}
