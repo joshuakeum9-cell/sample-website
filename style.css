@@ -468,3 +468,5 @@ dialog::backdrop{background:rgba(0,0,0,.68)}dialog{box-shadow:0 0 0 1px var(--li
 :is(.hd :is(a,button),.qg .ar)[lit]{opacity:.5}:is(#certd,#ocertd)>.shut[lit]{opacity:.5}
 :is(.pic>a,.makes a)[lit]{opacity:.78}
 .dots button[lit]::before{opacity:1}
+
+.nb{white-space:nowrap}
