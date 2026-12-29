@@ -522,3 +522,17 @@ dialog::backdrop{background:rgba(0,0,0,.68)}dialog{box-shadow:0 0 0 1px var(--li
 .ful[data-k=o30],.shot.ob>img,.gal .ob img{object-position:50% 100%!important}
 /* moving between pages: the old page melts into the new one, and clicks still work meanwhile */
 ::view-transition{pointer-events:none}::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition-old(root){z-index:1;mix-blend-mode:normal;animation:gone .4s ease both}@keyframes gone{to{opacity:0}}
+/* Spacing of every buying area. All steps come from one 4px scale. Inside a group: 8 or 16. Between the parts of a step: 24. Between steps: 32 or 40.
+   The steps: choose (name, kind, size), then pay (price, amount, buttons), then notes and details. */
+.rows button{padding-top:16px;padding-bottom:16px;min-height:80px}.re{margin-top:4px}
+.panel,.gkt .tx{gap:24px}.panel h2+:is(.kinds,p),.gkt .tx h2+p{margin-top:-8px}
+.panel>.rows+.b1{margin-top:8px}.gb .rows+.b1{margin-top:32px}.panel>.b1+.more{margin-top:-8px}.gb .more{margin-top:16px}.panel .del{margin-top:8px}
+.pw .tx{gap:16px}.pw .gb{padding-top:8px}
+.buy h1+.kinds{margin-top:-8px}.sz1{margin-top:-16px}.buy .rows+.price{margin-top:16px}.buy .act .qt{margin-bottom:12px}.buy .acc{margin-top:16px}
+.cinfo{padding:24px 0 20px}.cinfo .pr{margin-top:8px}
+.lines>li{padding-top:24px;padding-bottom:24px}.tot .sumr{padding-top:16px;margin-top:8px}.df{padding-top:20px}.df .b1{margin-top:12px}.cartp aside{gap:16px}.cartp aside .b1{margin-top:8px}.fld{margin-top:20px}
+@media (min-width:901px) and (min-height:760px){.qi{gap:16px}.qi h2+p,.qi .sku{margin-top:-8px}.qi .qt{margin-top:16px}.qi .b1{margin-top:8px}}
+@media (min-width:901px) and (max-height:820px){.rows button{padding-top:12px;padding-bottom:12px;min-height:72px}.re{margin-top:0}
+.pick .panel{gap:16px}.pick .panel h2+:is(.kinds,p){margin-top:0}.pick .panel>.rows+.b1{margin-top:8px}.pick .panel>.b1+.more{margin-top:-8px}.pick .panel .del{margin-top:0}.pick .rows button{padding-top:8px;padding-bottom:8px;min-height:64px}.pick .gb .rows+.b1{margin-top:24px}.pick .gb .more{margin-top:8px}
+.buy{gap:20px}.buy .rows+.price{margin-top:12px}.buy .act .qt{margin-bottom:4px}}
+@media (max-width:900px){.cinfo{padding:16px 0}.grid:not(.rail) .cinfo h2{margin-top:16px}}
