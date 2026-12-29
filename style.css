@@ -536,3 +536,12 @@ dialog::backdrop{background:rgba(0,0,0,.68)}dialog{box-shadow:0 0 0 1px var(--li
 .pick .panel{gap:16px}.pick .panel h2+:is(.kinds,p){margin-top:0}.pick .panel>.rows+.b1{margin-top:8px}.pick .panel>.b1+.more{margin-top:-8px}.pick .panel .del{margin-top:0}.pick .rows button{padding-top:8px;padding-bottom:8px;min-height:64px}.pick .gb .rows+.b1{margin-top:24px}.pick .gb .more{margin-top:8px}
 .buy{gap:20px}.buy .rows+.price{margin-top:12px}.buy .act .qt{margin-bottom:4px}}
 @media (max-width:900px){.cinfo{padding:16px 0}.grid:not(.rail) .cinfo h2{margin-top:16px}}
+/* cart lines: the photo is a square exactly as tall as the name, size and quantity beside it (28 + 24 + 12 + 48 = 112) */
+.lines>li>.th,#cartd .lines>li>.th{flex:0 0 112px;width:112px;height:112px}.lines .ln a{display:block;line-height:28px}.lines .ln{line-height:28px}.lines .ls,.lines>li>b{line-height:24px}.lines>li>b{padding-top:2px}.lines .lr{margin-top:12px;height:48px}
+@media (max-width:480px){.lines>li{gap:0 12px}.lines>li>b{padding-top:0}.lines .lr{gap:14px}.lines .ln a{font-size:clamp(16.5px,4.6vw,20px)}}
+@media (max-width:400px){.lines .ls{font-size:15px}.lines>li>b{font-size:18px}}
+/* the cart drawer keeps the phone arrangement on every screen, so long names stay on one line */
+@media (min-width:481px){#cartd .lines>li:not(.upl){display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;gap:0 20px}#cartd .li{display:contents}#cartd .lines>li>.th{grid-row:1/4}#cartd .ln{grid-column:2/4}#cartd .ls{grid-column:2;grid-row:2}#cartd .lines>li>b{grid-column:3;grid-row:2;align-self:baseline;padding-top:0}#cartd .lr{grid-column:2/4;grid-row:3}}
+/* the narrowest phones: photo beside the name, size and price, quantity underneath */
+@media (max-width:359px){.lines>li{grid-template-rows:auto 24px auto auto}.lines>li>.th,#cartd .lines>li>.th{flex-basis:80px!important;width:80px!important;height:80px!important}.lines>li>.th{grid-row:1/4}.lines .ls{grid-column:2/4}.lines>li>b{grid-column:2/4;grid-row:3;line-height:28px}.lines .lr{grid-column:1/4;grid-row:4}}
+@media (max-width:335px){.lines .ln a{font-size:15.5px}}

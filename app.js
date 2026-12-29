@@ -4,7 +4,7 @@ const ENGLISH=false;
 const dusk=matchMedia('(prefers-color-scheme:dark)'),DAY={...IMG},DAYTONE={...TONE},MARK={'mark_k.svg':'mark_w.svg','hanja_k.svg':'hanja_w.svg'};
 /* phones get their own smaller copies of the photos, still as sharp as the screen can show */
 const SMALL=typeof PHONE==='object'?PHONE:{},few=()=>innerWidth*devicePixelRatio<=1480&&innerWidth<=900;let small=few();
-function daylight(){for(const n in DAY){const m=dusk.matches&&(MARK[n]||(DAY['n_'+n]?'n_'+n:'')),f=m||n;IMG[n]=small&&SMALL[f]||DAY[f];if(DAYTONE[n])TONE[n]=m?'#6B645C':DAYTONE[n]}}
+function daylight(){for(const n in DAY){const m=dusk.matches&&(MARK[n]||(DAY['n_'+n]?'n_'+n:'')),f=m||n;IMG[n]=small&&!/^(n_)?th_|_t\.webp$/.test(f)&&SMALL[f]||DAY[f];if(DAYTONE[n])TONE[n]=m?'#6B645C':DAYTONE[n]}}
 daylight();dusk.addEventListener('change',()=>{daylight();draw()});addEventListener('resize',()=>{if(small&&!few()){small=false;daylight();draw()}});
 const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
