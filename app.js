@@ -14,7 +14,7 @@ for(const [id,k,n,price,sku] of [['a10','a',10,500,'YGCM10'],['a30','a',30,1400,
 const GAL={a:[['stage','box'],['bowl.webp','bare'],['caps.webp','caps'],['basket.webp','basket','wide']],
  b:[['stage','box'],['caps.webp','caps'],['i_cordy.webp','cordy','low'],['basket.webp','basket','wide'],['certp.webp','cert','doc']],
  g500:[['g500.webp','g500','jt'],['g_open.webp','gopen'],['g_lid.webp','glid'],['gkb.webp','gkb','wide']],
- g1200:[['g1200.webp','g1200','jt'],['g_set.webp','gset'],['g_lidr.webp','glidr'],['gk.webp','gk','wide']],
+ g1200:[['g1200.webp','g1200','jt'],['g_set.webp','gset'],['g_lidr.webp','glidr'],['gk.webp','gk','wide tall3']],
  o1:[['o1.webp','o1'],['i_branch.webp','obranch'],['i_sapling.webp','ogrove','grove'],['i_bread.webp','obread','wide']],o2:[['o2.webp','o2'],['obox.webp','obox'],['i_branch.webp','obranch'],['i_bread.webp','obread','wide']],
  o30:[['o30.webp','o30','ob'],['ostk.webp','ostk'],['i_branch.webp','obranch'],['i_bread.webp','obread','wide']],
  c60:[['c60.webp','c60','jt'],['c_jar.webp','cjar'],['i_cup.webp','ccup'],['cw2.webp','cw','wide mid2']],
@@ -40,7 +40,9 @@ const ico={x:svg('M5 5l14 14M19 5L5 19'),l:svg('M21 12H3.5M10 5.5L3.5 12l6.5 6.5
 const step=(q,fn,label)=>`<div class="step" role="group" aria-label="${esc(label)}"><button type="button" data-on="${fn}:-1" aria-label="${t().less}" ${q<2&&!fn.startsWith('line')?'disabled':''}>${ico.m}</button><output>${q}</output><button type="button" data-on="${fn}:1" aria-label="${t().more}" ${q>98?'disabled':''}>${ico.p}</button></div>`;
 /* pictures */
 const boxImg=(p,on)=>{if(/[goch]/.test(p.k))return `<img class="ful" data-k="${p.id}" src="${IMG[p.id+'.webp']}" alt="${esc(full(p))}">`;return `<img class="ful mid" data-k="${p.id}" src="${IMG[(on?'st_':'cd_')+p.id+'.webp']}" alt="${esc(full(p))}">`};
-const shot=(p,i)=>{const [f,a,m]=gal(p)[i];return f==='stage'?`<span class="shot stg">${boxImg(p,true)}</span>`:`<span class="shot ${m||''}"${TONE[f]?` style="background:${TONE[f]}"`:''}><img src="${IMG[f]}" alt="${esc(t().g[a])}"></span>`};
+/* photos on a plain wall, with the height of the product's middle: these are sized so the product always keeps air around it (.tn in lux.css) */
+const PLAIN={g500:.497,g1200:.504,g_open:.548,g_lid:.529,g_lidr:.529,g_set:.589,c60:.541,h80:.546,c_jar:.54,h_jar:.54};
+const shot=(p,i)=>{const [f,a,m]=gal(p)[i];const n=f.split('.')[0],tn=PLAIN[n];return f==='stage'?`<span class="shot stg">${boxImg(p,true)}</span>`:`<span class="shot ${m||''}${tn?' tn':''}"${TONE[f]||tn?` style="${TONE[f]?`background:${TONE[f]};`:''}${tn?`--cy:${tn}`:''}"`:''}><img data-f="${n}" src="${IMG[f]}" alt="${esc(t().g[a])}"></span>`};
 const TH={o1:'o1_t.webp',o2:'o2_t.webp',o30:'o30_t.webp'};
 const thumb=p=>`<span class="th full"><img src="${IMG[TH[p.id]||'th_'+p.id+'.webp']}" alt=""></span>`;
 /* on phones these rows swipe sideways, with a thin line that shows how far along you are */
@@ -62,7 +64,7 @@ function footer(){const x=t();
  <address><a href="tel:+18445003333">844-500-3333</a><a href="mailto:yaelgongjindan@gmail.com">yaelgongjindan@gmail.com</a><span>3624 164th St., Suite A<br>Flushing, NY 11358</span></address>
  <p class="verse">${x.verse}</p><p class="cr">© 2026 ${x.co}</p></div></footer>`}
 function card(p,w){const x=t();
- return `<li class="card ${w===true?'w2':''}" data-id="${p.id}"><div class="pic"><a href="${link('product',p.id)}" tabindex="-1" aria-hidden="true">${boxImg(p)}<img class="peek" src="${IMG[PEEK[p.id]]}" alt="" loading="lazy"></a><button type="button" class="qvb" data-on="quick:${p.id}" aria-label="${x.quick}, ${esc(full(p))}"><span>${x.quick}</span></button></div>
+ return `<li class="card ${w===true?'w2':''}" data-id="${p.id}"><div class="pic"${PLAIN[p.id]?` style="background:${TONE[p.id+'.webp']};--cy:${PLAIN[p.id]}"`:''}><a href="${link('product',p.id)}" tabindex="-1" aria-hidden="true">${boxImg(p)}<img class="peek" src="${IMG[PEEK[p.id]]}" alt="" loading="lazy"></a><button type="button" class="qvb" data-on="quick:${p.id}" aria-label="${x.quick}, ${esc(full(p))}"><span>${x.quick}</span></button></div>
  <div class="cinfo"><h2><a href="${link('product',p.id)}">${nm(p).replace('공진단','<wbr>공진단')}</a></h2><p class="sz">${x.size(p)}</p><p class="pr"><b>${money(p.price)}</b>${x.each(p)?`<span>${x.each(p)}</span>`:''}</p></div><button type="button" class="b2" data-on="add:${p.id}" aria-label="${x.add}, ${esc(full(p))}">${x.add}</button></li>`}
 /* gyeongokgo: size, price and add to cart, on the home page and its own page */
 const opress=(bare)=>{const x=t();return `<section class="opress"><div class="tx"><h2>${x.ol.press}</h2><p>${x.ol.pressP}</p>${bare===true?'':`<button type="button" class="tl" data-on="ocert">${x.op.cert}</button>`}</div><img src="${IMG['i_press.webp']}" alt="${x.g.opress}" loading="lazy"></section>`};
@@ -211,11 +213,11 @@ const lum=(r,g,b)=>{const f=v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4;re
 /* how light or dark the photo is behind each control: [contrast in black, contrast in white] */
 function tones(...a){try{return tone(...a)}catch{return null}}
 function tone(i,els,cut){
- const m=i.getBoundingClientRect();if(!m.width)return null;
+ const m=i.getBoundingClientRect(),f=i.parentNode.getBoundingClientRect();if(!m.width)return null;
  const cs=getComputedStyle(i),px=parseFloat(cs.paddingLeft),py=parseFloat(cs.paddingTop),w=m.width-2*px,h=m.height-2*py,k=Math[cs.objectFit==='contain'?'min':'max'](w/i.naturalWidth,h/i.naturalHeight),[ox,oy]=cs.objectPosition.split(' ').map(v=>parseFloat(v)/100),iw=i.naturalWidth*k,ih=i.naturalHeight*k;
- const c=document.createElement('canvas');c.width=m.width;c.height=m.height;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle=getComputedStyle(i.parentNode).backgroundColor;g.fillRect(0,0,m.width,m.height);g.drawImage(i,px+(w-iw)*ox,py+(isNaN(oy)?i.closest('.jo')?(w-ih)/2-Math.max(0,.95*w-h):i.closest('.jj')?(w-ih)/2-Math.min(.16*w,1.03*w-h):i.closest('.jb')?h-ih+Math.max(0,.98*w-h):Math.max(h-ih,(h-ih)/2-.0775*w-(i.closest('#quickd')&&phone()&&innerHeight>500?(w-h)/2:0)):(h-ih)*oy),iw,ih);
+ const c=document.createElement('canvas');c.width=f.width;c.height=f.height;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle=getComputedStyle(i.parentNode).backgroundColor;g.fillRect(0,0,f.width,f.height);g.translate(m.left-f.left,m.top-f.top);g.drawImage(i,px+(w-iw)*ox,py+(isNaN(oy)?i.closest('.jo')?(w-ih)/2-Math.max(0,.95*w-h):i.closest('.jj')?(w-ih)/2-Math.min(.16*w,1.03*w-h):i.closest('.jb')?h-ih+Math.max(0,.98*w-h):Math.max(h-ih,(h-ih)/2-.0775*w-(i.closest('#quickd')&&phone()&&innerHeight>500?(w-h)/2:0)):(h-ih)*oy),iw,ih);
  const D0=lum(23,17,15),L0=lum(237,238,233);
- return els.map(e=>{const r=e.getBoundingClientRect(),s=e.matches('.ar,.shut')?11:0,d=g.getImageData(cut?0:r.left-m.left+s,r.top-m.top+cut0(cut),cut?m.width:r.width-2*s,Math.max(1,r.height-2*cut0(cut))).data,v=[];for(let n=0;n<d.length;n+=16)v.push(lum(d[n],d[n+1],d[n+2]));v.sort((a,b)=>a-b);return [(v[v.length*.1|0]+.05)/(D0+.05),(L0+.05)/(v[v.length*.9|0]+.05)]})}
+ return els.map(e=>{const r=e.getBoundingClientRect(),s=e.matches('.ar,.shut')?11:0,d=g.getImageData(cut?0:r.left-f.left+s,r.top-f.top+cut0(cut),cut?f.width:r.width-2*s,Math.max(1,r.height-2*cut0(cut))).data,v=[];for(let n=0;n<d.length;n+=16)v.push(lum(d[n],d[n+1],d[n+2]));v.sort((a,b)=>a-b);return [(v[v.length*.1|0]+.05)/(D0+.05),(L0+.05)/(v[v.length*.9|0]+.05)]})}
 const cut0=c=>c?0:14;
 /* black or white marks, and how strongly the photo's edge must be shaded (or lifted) for all of them to stand out clearly */
 function shade(z){const D0=lum(23,17,15)+.05,L0=lum(237,238,233)+.05,grey=l=>255*((l=Math.max(0,l))<=.0031308?l*12.92:1.055*l**(1/2.4)-.055),
